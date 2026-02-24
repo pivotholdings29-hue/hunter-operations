@@ -8,190 +8,81 @@
 <style>
   :root {
     --bg: #F7F8FC;
-    --lane-sales: #EEF2FF;
-    --lane-ops: #FFF7ED;
-    --lane-customer: #F0FDF4;
-    --lane-pablo: #FDF2F8;
-    --accent-sales: #4F46E5;
-    --accent-ops: #EA580C;
-    --accent-customer: #16A34A;
-    --accent-pablo: #DB2777;
-    --border-sales: #A5B4FC;
-    --border-ops: #FDBA74;
-    --border-customer: #86EFAC;
-    --border-pablo: #F9A8D4;
+    --lane-sales: #EEF2FF; --lane-ops: #FFF7ED; --lane-customer: #F0FDF4; --lane-pablo: #FDF2F8;
+    --accent-sales: #4F46E5; --accent-ops: #EA580C; --accent-customer: #16A34A; --accent-pablo: #DB2777;
+    --border-sales: #A5B4FC; --border-ops: #FDBA74; --border-customer: #86EFAC; --border-pablo: #F9A8D4;
     --node-shadow: 0 2px 8px rgba(0,0,0,0.06);
-    --text: #1E293B;
-    --text-light: #64748B;
-    --phase-sales-flow: #4338CA;
-    --phase-order: #0369A1;
-    --phase-billing: #7C3AED;
-    --phase-payment: #B45309;
-    --phase-ship: #0F766E;
-    --phase-inv: #4D7C0F;
-    --phase-mfg: #BE123C;
-    --phase-monthly: #6B21A8;
+    --text: #1E293B; --text-light: #64748B;
+    --phase-sales-flow: #4338CA; --phase-order: #0369A1; --phase-billing: #7C3AED;
+    --phase-payment: #B45309; --phase-ship: #0F766E; --phase-inv: #4D7C0F; --phase-monthly: #6B21A8;
   }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Noto Sans JP', 'M PLUS 1', sans-serif; background: var(--bg); color: var(--text); }
-
-  .page-header {
-    background: linear-gradient(135deg, #1E1B4B 0%, #312E81 40%, #4338CA 100%);
-    padding: 40px 48px 32px; color: white;
-  }
-  .page-header h1 { font-family: 'M PLUS 1', sans-serif; font-size: 28px; font-weight: 700; letter-spacing: 0.02em; margin-bottom: 8px; }
-  .page-header p { font-size: 14px; font-weight: 300; opacity: 0.8; line-height: 1.6; }
-  .page-header .update-date { margin-top: 8px; font-size: 12px; opacity: 0.6; }
-
-  .legend-bar {
-    display: flex; gap: 12px; flex-wrap: wrap; padding: 16px 48px;
-    background: white; border-bottom: 1px solid #E2E8F0; align-items: center;
-  }
-  .legend-bar .legend-title { font-size: 12px; font-weight: 600; color: var(--text-light); margin-right: 4px; }
-  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text); }
-  .legend-dot { width: 12px; height: 12px; border-radius: 3px; }
-
-  .channel-tabs { display: flex; padding: 0 48px; background: #F1F5F9; border-bottom: 2px solid #E2E8F0; }
-  .channel-tab {
-    padding: 14px 28px; font-size: 13px; font-weight: 600; cursor: pointer;
-    border-bottom: 3px solid transparent; margin-bottom: -2px; color: var(--text-light);
-    transition: all 0.2s; user-select: none;
-  }
-  .channel-tab:hover { color: var(--text); background: rgba(255,255,255,0.5); }
-  .channel-tab.active { color: var(--accent-sales); border-bottom-color: var(--accent-sales); background: white; }
-
-  .flow-container { padding: 32px; overflow-x: auto; }
-  .swimlane-wrapper { display: none; min-width: 1200px; }
-  .swimlane-wrapper.active { display: block; }
-
-  .lanes {
-    display: grid; grid-template-columns: 160px 1fr;
-    border: 1px solid #CBD5E1; border-radius: 12px; overflow: hidden;
-    background: white; box-shadow: 0 4px 24px rgba(0,0,0,0.04);
-  }
-  .lane-label {
-    padding: 20px 14px; font-size: 12px; font-weight: 700;
-    display: flex; align-items: center; justify-content: center; text-align: center;
-    border-right: 2px solid #CBD5E1; line-height: 1.5;
-  }
-  .lane-label .icon { font-size: 18px; margin-bottom: 4px; display: block; }
-  .lane-content {
-    padding: 20px 24px; min-height: 100px;
-    display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; align-content: center;
-  }
-
-  .lane-sales .lane-label { background: var(--lane-sales); color: var(--accent-sales); }
-  .lane-ops .lane-label { background: var(--lane-ops); color: var(--accent-ops); }
-  .lane-customer .lane-label { background: var(--lane-customer); color: var(--accent-customer); }
-  .lane-pablo .lane-label { background: var(--lane-pablo); color: var(--accent-pablo); }
-  .lane-sales .lane-content { background: rgba(238,242,255,0.3); }
-  .lane-ops .lane-content { background: rgba(255,247,237,0.3); }
-  .lane-customer .lane-content { background: rgba(240,253,244,0.3); }
-  .lane-pablo .lane-content { background: rgba(253,242,248,0.3); }
-
-  .lane-row { display: contents; }
-  .lane-row:not(:last-child) .lane-label,
-  .lane-row:not(:last-child) .lane-content { border-bottom: 1px solid #E2E8F0; }
-
-  .phase-header {
-    grid-column: 1 / -1; padding: 10px 24px; font-size: 14px; font-weight: 700;
-    display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #E2E8F0; color: white;
-  }
-  .phase-header .phase-num {
-    background: rgba(255,255,255,0.25); width: 24px; height: 24px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;
-  }
-
-  .node {
-    position: relative; padding: 10px 14px; border-radius: 8px; font-size: 12px; line-height: 1.5;
-    box-shadow: var(--node-shadow); max-width: 220px; min-width: 150px;
-    transition: transform 0.15s, box-shadow 0.15s;
-  }
-  .node:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
-  .node .step-num { font-size: 10px; font-weight: 700; opacity: 0.6; margin-bottom: 2px; }
-  .node .step-title { font-weight: 600; font-size: 12px; margin-bottom: 3px; }
-  .node .step-detail { font-size: 10px; color: var(--text-light); line-height: 1.4; }
-  .node .step-tool {
-    font-size: 9px; margin-top: 4px; padding: 2px 6px; border-radius: 4px;
-    background: rgba(0,0,0,0.05); display: inline-block; color: var(--text-light);
-  }
-
-  /* Assignee label */
-  .assignee {
-    display: inline-flex; align-items: center; gap: 3px;
-    margin-top: 5px; padding: 2px 7px; border-radius: 10px;
-    font-size: 9px; font-weight: 600; line-height: 1.3;
-  }
-  .assignee::before { content: '👤'; font-size: 8px; }
-  .assignee-sales { background: #C7D2FE; color: #3730A3; }
-  .assignee-ops { background: #FED7AA; color: #9A3412; }
-  .assignee-ops-handover { background: #FDE68A; color: #92400E; font-style: italic; }
-  .assignee-external { background: #FBCFE8; color: #9D174D; }
-  .assignee-customer { background: #BBF7D0; color: #166534; }
-  .assignee::before { font-style: normal; }
-
-  .handover-arrow {
-    font-size: 9px; color: #9CA3AF; margin: 0 2px; font-style: normal;
-  }
-
-  .badge-future {
-    display: inline-block; font-size: 9px; font-weight: 700; padding: 1px 6px;
-    border-radius: 3px; background: #DBEAFE; color: #1D4ED8; margin-left: 2px; vertical-align: middle;
-  }
-  .badge-current {
-    display: inline-block; font-size: 9px; font-weight: 700; padding: 1px 6px;
-    border-radius: 3px; background: #D1FAE5; color: #059669; margin-left: 2px; vertical-align: middle;
-  }
-  .badge-tbd {
-    display: inline-block; font-size: 9px; font-weight: 700; padding: 1px 6px;
-    border-radius: 3px; background: #FEF3C7; color: #B45309; margin-left: 2px; vertical-align: middle;
-  }
-
-  .node-sales { background: var(--lane-sales); border: 1.5px solid var(--border-sales); }
-  .node-ops { background: var(--lane-ops); border: 1.5px solid var(--border-ops); }
-  .node-customer { background: var(--lane-customer); border: 1.5px solid var(--border-customer); }
-  .node-pablo { background: var(--lane-pablo); border: 1.5px solid var(--border-pablo); }
-
-  .node-decision { border-style: dashed; border-width: 2px; }
-  .node-decision::before {
-    content: '◇'; position: absolute; top: -8px; right: -8px;
-    background: white; width: 18px; height: 18px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 12px; color: #F59E0B; box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-  }
-
-  .arrow { display: flex; align-items: center; color: #94A3B8; font-size: 16px; flex-shrink: 0; align-self: center; }
-
-  .dual-flow-divider {
-    grid-column: 1 / -1; padding: 6px 24px; font-size: 11px; font-weight: 600;
-    background: #F8FAFC; border-bottom: 1px solid #E2E8F0; color: var(--text-light);
-    display: flex; align-items: center; gap: 8px;
-  }
-
-  .node[data-tooltip]:hover::after {
-    content: attr(data-tooltip); position: absolute; bottom: calc(100% + 8px);
-    left: 50%; transform: translateX(-50%); background: #1E293B; color: white;
-    padding: 8px 12px; border-radius: 6px; font-size: 11px; white-space: nowrap;
-    z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-  }
-
-  .notes-section {
-    margin-top: 24px; padding: 24px 32px; background: white;
-    border-radius: 12px; border: 1px solid #E2E8F0; box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-  }
-  .notes-section h3 { font-size: 14px; font-weight: 700; margin-bottom: 12px; }
-  .notes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
-  .note-card {
-    padding: 12px 16px; background: #F8FAFC; border-radius: 8px;
-    border-left: 3px solid; font-size: 12px; line-height: 1.6;
-  }
-  .note-card strong { font-weight: 600; }
-
-  @media print {
-    .channel-tabs { display: none; }
-    .swimlane-wrapper { display: block !important; page-break-after: always; }
-    .node:hover { transform: none; }
-  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Noto Sans JP','M PLUS 1',sans-serif; background:var(--bg); color:var(--text); }
+  .page-header { background:linear-gradient(135deg,#1E1B4B 0%,#312E81 40%,#4338CA 100%); padding:40px 48px 32px; color:white; }
+  .page-header h1 { font-family:'M PLUS 1',sans-serif; font-size:28px; font-weight:700; letter-spacing:0.02em; margin-bottom:8px; }
+  .page-header p { font-size:14px; font-weight:300; opacity:0.8; line-height:1.6; }
+  .page-header .update-date { margin-top:8px; font-size:12px; opacity:0.6; }
+  .legend-bar { display:flex; gap:12px; flex-wrap:wrap; padding:16px 48px; background:white; border-bottom:1px solid #E2E8F0; align-items:center; }
+  .legend-bar .legend-title { font-size:12px; font-weight:600; color:var(--text-light); margin-right:4px; }
+  .legend-item { display:flex; align-items:center; gap:6px; font-size:11px; color:var(--text); }
+  .legend-dot { width:12px; height:12px; border-radius:3px; }
+  .channel-tabs { display:flex; padding:0 48px; background:#F1F5F9; border-bottom:2px solid #E2E8F0; flex-wrap:wrap; }
+  .channel-tab { padding:14px 28px; font-size:13px; font-weight:600; cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-2px; color:var(--text-light); transition:all 0.2s; user-select:none; }
+  .channel-tab:hover { color:var(--text); background:rgba(255,255,255,0.5); }
+  .channel-tab.active { color:var(--accent-sales); border-bottom-color:var(--accent-sales); background:white; }
+  .flow-container { padding:32px; overflow-x:auto; }
+  .swimlane-wrapper { display:none; min-width:1200px; }
+  .swimlane-wrapper.active { display:block; }
+  .lanes { display:grid; grid-template-columns:160px 1fr; border:1px solid #CBD5E1; border-radius:12px; overflow:hidden; background:white; box-shadow:0 4px 24px rgba(0,0,0,0.04); }
+  .lane-label { padding:20px 14px; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; text-align:center; border-right:2px solid #CBD5E1; line-height:1.5; }
+  .lane-label .icon { font-size:18px; margin-bottom:4px; display:block; }
+  .lane-content { padding:20px 24px; min-height:100px; display:flex; flex-wrap:wrap; gap:12px; align-items:flex-start; align-content:center; }
+  .lane-sales .lane-label { background:var(--lane-sales); color:var(--accent-sales); }
+  .lane-ops .lane-label { background:var(--lane-ops); color:var(--accent-ops); }
+  .lane-customer .lane-label { background:var(--lane-customer); color:var(--accent-customer); }
+  .lane-pablo .lane-label { background:var(--lane-pablo); color:var(--accent-pablo); }
+  .lane-sales .lane-content { background:rgba(238,242,255,0.3); }
+  .lane-ops .lane-content { background:rgba(255,247,237,0.3); }
+  .lane-customer .lane-content { background:rgba(240,253,244,0.3); }
+  .lane-pablo .lane-content { background:rgba(253,242,248,0.3); }
+  .lane-row { display:contents; }
+  .lane-row:not(:last-child) .lane-label, .lane-row:not(:last-child) .lane-content { border-bottom:1px solid #E2E8F0; }
+  .phase-header { grid-column:1/-1; padding:10px 24px; font-size:14px; font-weight:700; display:flex; align-items:center; gap:10px; border-bottom:1px solid #E2E8F0; color:white; }
+  .phase-header .phase-num { background:rgba(255,255,255,0.25); width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; }
+  .node { position:relative; padding:10px 14px; border-radius:8px; font-size:12px; line-height:1.5; box-shadow:var(--node-shadow); max-width:220px; min-width:150px; transition:transform 0.15s,box-shadow 0.15s; }
+  .node:hover { transform:translateY(-2px); box-shadow:0 4px 16px rgba(0,0,0,0.1); }
+  .node .step-num { font-size:10px; font-weight:700; opacity:0.6; margin-bottom:2px; }
+  .node .step-title { font-weight:600; font-size:12px; margin-bottom:3px; }
+  .node .step-detail { font-size:10px; color:var(--text-light); line-height:1.4; }
+  .node .step-tool { font-size:9px; margin-top:4px; padding:2px 6px; border-radius:4px; background:rgba(0,0,0,0.05); display:inline-block; color:var(--text-light); }
+  .assignee { display:inline-flex; align-items:center; gap:3px; margin-top:5px; padding:2px 7px; border-radius:10px; font-size:9px; font-weight:600; line-height:1.3; }
+  .assignee::before { content:'👤'; font-size:8px; font-style:normal; }
+  .assignee-sales { background:#C7D2FE; color:#3730A3; }
+  .assignee-ops { background:#FED7AA; color:#9A3412; }
+  .assignee-ops-handover { background:#FDE68A; color:#92400E; font-style:italic; }
+  .assignee-external { background:#FBCFE8; color:#9D174D; }
+  .assignee-customer { background:#BBF7D0; color:#166534; }
+  .handover-arrow { font-size:9px; color:#9CA3AF; margin:0 2px; font-style:normal; }
+  .badge-future { display:inline-block; font-size:9px; font-weight:700; padding:1px 6px; border-radius:3px; background:#DBEAFE; color:#1D4ED8; margin-left:2px; vertical-align:middle; }
+  .badge-current { display:inline-block; font-size:9px; font-weight:700; padding:1px 6px; border-radius:3px; background:#D1FAE5; color:#059669; margin-left:2px; vertical-align:middle; }
+  .badge-tbd { display:inline-block; font-size:9px; font-weight:700; padding:1px 6px; border-radius:3px; background:#FEF3C7; color:#B45309; margin-left:2px; vertical-align:middle; }
+  .badge-auto { display:inline-block; font-size:9px; font-weight:700; padding:1px 6px; border-radius:3px; background:#E0E7FF; color:#4338CA; margin-left:2px; vertical-align:middle; }
+  .node-sales { background:var(--lane-sales); border:1.5px solid var(--border-sales); }
+  .node-ops { background:var(--lane-ops); border:1.5px solid var(--border-ops); }
+  .node-customer { background:var(--lane-customer); border:1.5px solid var(--border-customer); }
+  .node-pablo { background:var(--lane-pablo); border:1.5px solid var(--border-pablo); }
+  .node-decision { border-style:dashed; border-width:2px; }
+  .node-decision::before { content:'◇'; position:absolute; top:-8px; right:-8px; background:white; width:18px; height:18px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; color:#F59E0B; box-shadow:0 1px 3px rgba(0,0,0,0.1); }
+  .node-auto { border:2px solid #818CF8; background:linear-gradient(135deg,#EEF2FF 0%,#E0E7FF 100%); }
+  .node-auto::after { content:'⚡'; position:absolute; top:-8px; left:-8px; background:#4338CA; color:white; width:18px; height:18px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:10px; box-shadow:0 1px 3px rgba(0,0,0,0.2); }
+  .arrow { display:flex; align-items:center; color:#94A3B8; font-size:16px; flex-shrink:0; align-self:center; }
+  .dual-flow-divider { grid-column:1/-1; padding:6px 24px; font-size:11px; font-weight:600; background:#F8FAFC; border-bottom:1px solid #E2E8F0; color:var(--text-light); display:flex; align-items:center; gap:8px; }
+  .notes-section { margin-top:24px; padding:24px 32px; background:white; border-radius:12px; border:1px solid #E2E8F0; box-shadow:0 2px 8px rgba(0,0,0,0.03); }
+  .notes-section h3 { font-size:14px; font-weight:700; margin-bottom:12px; }
+  .notes-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px; }
+  .note-card { padding:12px 16px; background:#F8FAFC; border-radius:8px; border-left:3px solid; font-size:12px; line-height:1.6; }
+  .note-card strong { font-weight:600; }
+  @media print { .channel-tabs { display:none; } .swimlane-wrapper { display:block !important; page-break-after:always; } .node:hover { transform:none; } }
 </style>
 </head>
 <body>
@@ -199,8 +90,9 @@
 <div class="page-header">
   <h1>📋 Hunter 業務フロー</h1>
   <p>営業活動（リード獲得〜商談〜受注）→ 受注管理 → 請求・入金 → 出荷 → 在庫・製造 → 月次管理 → 支払い<br>
-  タブで販売チャネル別のフロー、マスタ運用、支払運用、月間カレンダーを切り替えられます。</p>
-  <div class="update-date">最終更新：2026年2月</div>
+  タブで販売チャネル別のフロー、マスタ運用、支払運用、月間カレンダーを切り替えられます。<br>
+  <span class="badge-auto">⚡ 自動化</span> = Google Apps Scriptで自動処理済み</p>
+  <div class="update-date">最終更新：2026年2月25日（自動化・出荷フロー・メンバー名更新）</div>
 </div>
 
 <div class="legend-bar">
@@ -212,11 +104,12 @@
   <div class="legend-item"><div class="legend-dot" style="background:var(--phase-ship)"></div>出荷管理</div>
   <div class="legend-item"><div class="legend-dot" style="background:var(--phase-inv)"></div>在庫管理</div>
   <div class="legend-item"><div class="legend-dot" style="background:var(--phase-monthly)"></div>月次管理</div>
-  <span style="margin-left:16px" class="legend-title">担当者ラベル：</span>
+  <span style="margin-left:16px" class="legend-title">担当者：</span>
   <div class="legend-item"><span class="assignee assignee-sales" style="margin:0">営業全員</span></div>
   <div class="legend-item"><span class="assignee assignee-ops" style="margin:0">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover" style="margin:0">ひっと</span></div>
   <div class="legend-item"><span class="assignee assignee-external" style="margin:0">外部</span></div>
   <span style="margin-left:12px" class="legend-title">記号：</span>
+  <div class="legend-item"><span class="badge-auto">⚡ 自動化</span></div>
   <div class="legend-item"><span class="badge-current">現状</span></div>
   <div class="legend-item"><span class="badge-future">将来</span></div>
   <div class="legend-item"><span class="badge-tbd">未定</span></div>
@@ -229,1498 +122,282 @@
   <div class="channel-tab" onclick="switchTab('master')">📋 マスタ運用</div>
   <div class="channel-tab" onclick="switchTab('payment')">💰 支払運用</div>
   <div class="channel-tab" onclick="switchTab('calendar')">📅 月間カレンダー</div>
-  <div class="channel-tab" 
   <div class="channel-tab" onclick="switchTab('irregular')">⚠️ イレギュラー</div>
   <div class="channel-tab" onclick="switchTab('handover')">🔄 ひっとさん引き継ぎ</div>
 </div>
 
 <div class="flow-container">
 
-<!-- ===================== 卸販売 ===================== -->
 <div id="tab-wholesale" class="swimlane-wrapper active">
-  <div class="lanes">
-    <div class="phase-header" style="background:var(--phase-sales-flow)">
-      <span class="phase-num">1</span> 営業活動（リード獲得〜受注）
-    </div>
-    <div class="lane-row lane-sales">
-      <div class="lane-label"><div><span class="icon">👤</span>pH株式会社<br>（営業）</div></div>
-      <div class="lane-content">
-        <div class="node node-sales">
-          <div class="step-num">S-1</div>
-          <div class="step-title">リード獲得・アプローチ</div>
-          <div class="step-detail">ターゲット業種へDM・電話・訪問でアプローチ</div>
-          <div><span class="assignee assignee-sales">矢野 / いちご / 椛島 / なる / 山片</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-sales">
-          <div class="step-num">S-2</div>
-          <div class="step-title">商談・提案</div>
-          <div class="step-detail">営業資料（PDF）・POP提示、サンプル提供</div>
-          <div class="step-tool">📄 営業資料PDF / POP / 🎁 サンプル</div>
-          <div><span class="assignee assignee-sales">矢野 / いちご / 椛島 / なる / 山片</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-sales node-decision">
-          <div class="step-num">S-3</div>
-          <div class="step-title">見積・条件交渉</div>
-          <div class="step-detail">数量・卸価格・納期・支払条件を提示</div>
-          <div><span class="assignee assignee-sales">矢野 / いちご / 椛島 / なる / 山片</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-sales">
-          <div class="step-num">S-4</div>
-          <div class="step-title">受注確定</div>
-          <div class="step-detail">顧客から注文意思を確認</div>
-          <div><span class="assignee assignee-sales">矢野 / いちご / 椛島 / なる / 山片</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="lane-row lane-customer">
-      <div class="lane-label"><div><span class="icon">🏢</span>顧客<br>（卸先）</div></div>
-      <div class="lane-content">
-        <div class="node node-customer">
-          <div class="step-num">S-5</div>
-          <div class="step-title">Googleフォーム入力</div>
-          <div class="step-detail">業者初回 or 業者2回目フォームに注文情報を入力</div>
-          <div class="step-tool">📝 Googleフォーム</div>
-          <div><span class="assignee assignee-customer">顧客</span></div>
-        </div>
-      </div>
-    </div>
+<div class="lanes">
+<div class="phase-header" style="background:var(--phase-sales-flow)"><span class="phase-num">1</span> 営業活動（リード獲得〜受注）</div><div class="lane-row lane-sales"><div class="lane-label"><div><span class="icon">👤</span>pH株式会社<br>（営業）</div></div><div class="lane-content"><div class="node node-sales"><div class="step-num">S-1</div><div class="step-title">リード獲得・アプローチ</div><div class="step-detail">ターゲット業種へDM・電話・訪問でアプローチ</div><div><span class="assignee assignee-sales">矢野智与 / 本田いちご / 椛島将太 / 前田成穂 / 山片裕介</span></div></div><div class="arrow">→</div><div class="node node-sales"><div class="step-num">S-2</div><div class="step-title">商談・提案</div><div class="step-detail">営業資料（PDF）・POP提示、サンプル提供</div><div class="step-tool">📄 営業資料PDF / POP / 🎁 サンプル</div><div><span class="assignee assignee-sales">矢野智与 / 本田いちご / 椛島将太 / 前田成穂 / 山片裕介</span></div></div><div class="arrow">→</div><div class="node node-sales node-decision"><div class="step-num">S-3</div><div class="step-title">見積・条件交渉</div><div class="step-detail">数量・卸価格・納期・支払条件を提示</div><div><span class="assignee assignee-sales">矢野智与 / 本田いちご / 椛島将太 / 前田成穂 / 山片裕介</span></div></div><div class="arrow">→</div><div class="node node-sales"><div class="step-num">S-4</div><div class="step-title">受注確定</div><div class="step-detail">顧客から注文意思を確認</div><div><span class="assignee assignee-sales">矢野智与 / 本田いちご / 椛島将太 / 前田成穂 / 山片裕介</span></div></div></div></div><div class="lane-row lane-customer"><div class="lane-label"><div><span class="icon">🏢</span>顧客<br>（卸先）</div></div><div class="lane-content"><div class="node node-customer"><div class="step-num">S-5</div><div class="step-title">Googleフォーム入力</div><div class="step-detail">業者初回 or 業者2回目フォームに注文情報を入力</div><div class="step-tool">📝 Googleフォーム</div><div><span class="assignee assignee-customer">顧客</span></div></div></div></div><div class="phase-header" style="background:var(--phase-order)"><span class="phase-num">2</span> 受注管理 <span class="badge-auto">⚡ 自動化</span></div><div class="lane-row lane-ops"><div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div><div class="lane-content"><div class="node node-auto"><div class="step-num">1-5</div><div class="step-title">フォーム→台帳自動登録 <span class="badge-auto">⚡</span></div><div class="step-detail">フォーム送信を自動検知→受注ID自動採番→30_受注台帳に自動追記→M1_得意先マスタも自動更新</div><div class="step-tool">📊 30_受注台帳 / M1（自動）</div><div><span class="assignee assignee-ops">自動処理</span></div></div><div class="arrow">→</div><div class="node node-ops"><div class="step-num">5a</div><div class="step-title">自動登録の確認・検証</div><div class="step-detail">自動登録された内容に誤りがないか確認。電話番号の先頭0、住所等をチェック</div><div class="step-tool">📊 30_受注台帳</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div><div class="arrow">→</div><div class="node node-ops node-decision"><div class="step-num">6-8</div><div class="step-title">本数・梱包・送料確認</div><div class="step-detail">箱数/サイズ判定、送料マスタと突合</div><div class="step-tool">📊 M2_送料マスタ</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div><div class="arrow">→</div><div class="node node-ops"><div class="step-num">10</div><div class="step-title">合計金額の確定</div><div class="step-detail">商品代＋送料＝合計を確認</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div></div></div><div class="phase-header" style="background:var(--phase-billing)"><span class="phase-num">3</span> 請求管理</div><div class="lane-row lane-ops"><div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div><div class="lane-content"><div class="node node-ops"><div class="step-num">11</div><div class="step-title">請求レコード確認</div><div class="step-detail">請求IDが自動生成されたことを確認</div><div class="step-tool">📊 33_請求管理表</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div><div class="arrow">→</div><div class="node node-ops node-decision"><div class="step-num">12</div><div class="step-title">支払方法の判定</div><div class="step-detail">銀行振込 → PDF請求書<br>カード → Stripeリンク</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div><div class="arrow">→</div><div class="node node-ops"><div class="step-num">13-15</div><div class="step-title">請求書/リンク作成</div><div class="step-detail">PDF作成→Drive格納 or Stripeリンク発行</div><div class="step-tool">📁 Google Drive / Stripe</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div><div class="arrow">→</div><div class="node node-ops"><div class="step-num">16-17</div><div class="step-title">請求送付</div><div class="step-detail">メールで送付、ステータス「送付済」に更新</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div></div></div><div class="phase-header" style="background:var(--phase-payment)"><span class="phase-num">4</span> 入金管理</div><div class="lane-row lane-ops"><div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div><div class="lane-content"><div class="node node-ops"><div class="step-num">18</div><div class="step-title">入金待ち確認</div><div class="step-detail">未回収額の残る請求を毎日チェック</div><div class="step-tool">📊 33_請求管理表</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div><div class="arrow">→</div><div class="node node-ops"><div class="step-num">19-20</div><div class="step-title">入金特定・登録</div><div class="step-detail">銀行/Stripeで入金確認、入金台帳に登録</div><div class="step-tool">📊 31_入金</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div><div class="arrow">→</div><div class="node node-ops"><div class="step-num">21</div><div class="step-title">入金反映確認</div><div class="step-detail">未回収=0 → 「入金済」に更新</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div></div></div><div class="phase-header" style="background:var(--phase-ship)"><span class="phase-num">5</span> 出荷管理</div><div class="lane-row lane-ops"><div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div><div class="lane-content"><div class="node node-auto"><div class="step-num">22</div><div class="step-title">出荷対象の自動抽出 <span class="badge-auto">⚡</span></div><div class="step-detail">入金済×未出荷の受注を自動抽出→35_出荷対象一覧に出力</div><div class="step-tool">📊 35_出荷対象一覧（自動）</div><div><span class="assignee assignee-ops">自動処理</span></div></div><div class="arrow">→</div><div class="node node-ops"><div class="step-num">23-24</div><div class="step-title">出荷登録・依頼書生成</div><div class="step-detail">出荷台帳に登録、依頼書を生成</div><div class="step-tool">📊 32_出荷 / 32_出荷依頼表</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div><div class="arrow">→</div><div class="node node-ops"><div class="step-num">25</div><div class="step-title">出荷依頼送付 <span class="badge-current">現状</span></div><div class="step-detail">パブロブラックへメールで出荷依頼書PDFを送付<br>（⚠️ 発送元名称＝パブロブラック）</div><div class="step-tool">📧 メール → パブロブラック</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div></div></div><div class="lane-row lane-pablo"><div class="lane-label"><div><span class="icon">🏭</span>パブロブラック<br><span class="badge-current">現状</span></div></div><div class="lane-content"><div class="node node-pablo"><div class="step-num">—</div><div class="step-title">出荷作業（パブロブラック経由） <span class="badge-current">現状</span></div><div class="step-detail">パブロブラックが梱包→佐川急便で発送<br>⚠️ お客様への発送元名称＝「パブロブラック」</div><div><span class="assignee assignee-external">パブロブラック</span></div></div><div class="arrow">→</div><div class="node node-pablo"><div class="step-num">26a</div><div class="step-title">追跡番号連絡</div><div class="step-detail">パブロブラックから追跡番号を受領</div><div class="step-tool"><span class="badge-tbd">未定</span> 連絡方法</div><div><span class="assignee assignee-external">パブロブラック</span></div></div></div></div><div class="dual-flow-divider"><span class="badge-future">将来</span> 佐川急便 法人契約完了後（〜1ヶ月以内）→ pH直接依頼に切替（発送元名称＝pH株式会社）</div><div class="lane-row lane-ops"><div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div><div class="lane-content"><div class="node node-ops"><div class="step-num">26b</div><div class="step-title">追跡番号登録・完了</div><div class="step-detail">追跡番号を受領次第登録、ステータス更新</div><div class="step-tool">📊 32_出荷</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div></div></div><div class="phase-header" style="background:var(--phase-inv)"><span class="phase-num">6</span> 在庫・製造管理（日次/不定期）</div><div class="lane-row lane-ops"><div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div><div class="lane-content"><div class="node node-ops"><div class="step-num">27</div><div class="step-title">日次在庫確認</div><div class="step-detail">理論在庫・出荷可能数をチェック</div><div class="step-tool">📊 41_日別在庫推移</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div><div class="arrow">→</div><div class="node node-ops node-decision"><div class="step-num">29</div><div class="step-title">製造判断</div><div class="step-detail">出荷可能在庫 &lt; 700本？<br>→ 1,400本（100箱）を発注</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div><div class="arrow">→</div><div class="node node-ops"><div class="step-num">30-31</div><div class="step-title">製造依頼</div><div class="step-detail">製造依頼を起票、パブロブラックへ送付</div><div class="step-tool">📊 50_製造依頼管理表</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div></div></div><div class="lane-row lane-pablo"><div class="lane-label"><div><span class="icon">🏭</span>パブロブラック</div></div><div class="lane-content"><div class="node node-pablo"><div class="step-num">—</div><div class="step-title">製造実施</div><div class="step-detail">製造・完成後に入庫連絡</div><div><span class="assignee assignee-external">パブロブラック</span></div></div></div></div><div class="lane-row lane-ops"><div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div><div class="lane-content"><div class="node node-ops"><div class="step-num">32</div><div class="step-title">入庫登録</div><div class="step-detail">入庫日・入庫数を登録</div><div class="step-tool">📊 40_入庫管理表</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div><div class="arrow">→</div><div class="node node-ops"><div class="step-num">28</div><div class="step-title">棚卸実在庫入力（月次・月末）</div><div class="step-detail">月末に実在庫数を入力（月次棚卸）</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div></div></div><div class="phase-header" style="background:var(--phase-monthly)"><span class="phase-num">7</span> 月次管理</div><div class="lane-row lane-ops"><div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div><div class="lane-content"><div class="node node-auto"><div class="step-num">33a</div><div class="step-title">メンバー別報酬自動集計 <span class="badge-auto">⚡</span></div><div class="step-detail">M6_配分パターンに基づき報酬を自動集計→61_メンバー別報酬に出力</div><div class="step-tool">📊 M6 / 61_メンバー別報酬（自動）</div><div><span class="assignee assignee-ops">自動処理</span></div></div><div class="arrow">→</div><div class="node node-ops"><div class="step-num">33b</div><div class="step-title">月次集計・報告</div><div class="step-detail">売上・入金・未回収・在庫を集計、報告資料を作成・共有</div><div class="step-tool">📊 60_月次サマリ</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div></div></div></div></div>
+<div id="tab-agent" class="swimlane-wrapper"><div class="lanes">
+<div class="phase-header" style="background:var(--phase-sales-flow)"><span class="phase-num">1</span> 営業活動（代理店経由）</div><div class="lane-row lane-sales"><div class="lane-label"><div><span class="icon">👤</span>pH株式会社<br>（営業）</div></div><div class="lane-content"><div class="node node-sales"><div class="step-num">S-1</div><div class="step-title">代理店開拓・関係構築</div><div class="step-detail">代理店候補へアプローチ、取引条件の提示</div><div><span class="assignee assignee-sales">矢野智与 / 本田いちご / 椛島将太 / 前田成穂 / 山片裕介</span></div></div><div class="arrow">→</div><div class="node node-sales"><div class="step-num">S-2</div><div class="step-title">商談・取扱い提案</div><div class="step-detail">営業資料・POP・サンプルで取扱いを提案</div><div class="step-tool">📄 営業資料PDF / POP / 🎁 サンプル</div><div><span class="assignee assignee-sales">矢野智与 / 本田いちご / 椛島将太 / 前田成穂 / 山片裕介</span></div></div><div class="arrow">→</div><div class="node node-sales node-decision"><div class="step-num">S-3</div><div class="step-title">掛率・条件交渉</div><div class="step-detail">卸掛率・最低ロット・支払サイトを合意</div><div><span class="assignee assignee-sales">矢野智与 / 本田いちご / 椛島将太 / 前田成穂 / 山片裕介</span></div></div><div class="arrow">→</div><div class="node node-sales"><div class="step-num">S-4</div><div class="step-title">代理店契約・登録</div><div class="step-detail">代理店として取引開始を確定</div><div><span class="assignee assignee-sales">矢野智与 / 本田いちご / 椛島将太 / 前田成穂 / 山片裕介</span></div></div></div></div><div class="lane-row lane-customer"><div class="lane-label"><div><span class="icon">🤝</span>代理店</div></div><div class="lane-content"><div class="node node-customer"><div class="step-num">S-5</div><div class="step-title">エンド顧客へ営業</div><div class="step-detail">代理店独自のルートで販売活動</div><div><span class="assignee assignee-customer">代理店</span></div></div><div class="arrow">→</div><div class="node node-customer"><div class="step-num">S-6</div><div class="step-title">Googleフォーム発注</div><div class="step-detail">代理店フォームから注文を入力</div><div class="step-tool">📝 Googleフォーム（代理店用）</div><div><span class="assignee assignee-customer">代理店</span></div></div></div></div><div class="phase-header" style="background:var(--phase-order)"><span class="phase-num">2</span> 受注管理 <span class="badge-auto">⚡ 自動化</span></div><div class="lane-row lane-ops"><div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div><div class="lane-content"><div class="node node-auto"><div class="step-num">1-5</div><div class="step-title">フォーム→台帳自動登録 <span class="badge-auto">⚡</span></div><div class="step-detail">フォーム送信を自動検知→受注台帳・M1に自動登録。手動は確認のみ</div><div class="step-tool">📊 30_受注台帳 / M1（自動）</div><div><span class="assignee assignee-ops">自動処理</span></div></div><div class="arrow">→</div><div class="node node-ops"><div class="step-num">5a-10</div><div class="step-title">確認→本数・送料・金額確定</div><div class="step-detail">自動登録の検証→梱包サイズ→送料確認→合計金額確定</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div></div></div><div class="phase-header" style="background:var(--phase-billing)"><span class="phase-num">3</span> 請求 → 入金 → 出荷 → 在庫 → 月次</div><div class="lane-row lane-ops"><div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div><div class="lane-content" style="flex-wrap:nowrap;overflow-x:auto">
+<div class="node node-ops"><div class="step-num"></div><div class="step-title">請求書/Stripe発行→送付</div><div class="step-detail">支払方法別に発行</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div><div class="arrow">→</div><div class="node node-ops"><div class="step-num"></div><div class="step-title">入金確認・登録</div><div class="step-detail">入金済→出荷可能に</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div><div class="arrow">→</div><div class="node node-ops"><div class="step-num"></div><div class="step-title">出荷依頼→追跡登録 <span class="badge-current">現状</span></div><div class="step-detail">パブロブラック経由で佐川発送<br>（発送元名＝パブロブラック）</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div><div class="arrow">→</div><div class="node node-ops"><div class="step-num"></div><div class="step-title">在庫/製造/月次</div><div class="step-detail">日次在庫・製造判断・月次集計</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div></div></div><div class="lane-row lane-pablo"><div class="lane-label"><div><span class="icon">🏭</span>パブロブラック</div></div><div class="lane-content"><div class="node node-pablo"><div class="step-num"></div><div class="step-title">出荷・製造</div><div class="step-detail">※卸販売タブと同一フロー</div><div><span class="assignee assignee-external">パブロブラック</span></div></div></div></div></div></div>
+<div id="tab-toc" class="swimlane-wrapper"><div class="lanes">
+<div class="phase-header" style="background:var(--phase-sales-flow)"><span class="phase-num">1</span> 集客・販売活動（ToC）</div><div class="dual-flow-divider"><span class="badge-current">現状</span> Googleフォーム経由での販売</div><div class="lane-row lane-sales"><div class="lane-label"><div><span class="icon">👤</span>pH株式会社<br>（営業）</div></div><div class="lane-content"><div class="node node-sales"><div class="step-num">S-1a</div><div class="step-title">集客・販売活動 <span class="badge-current">現状</span></div><div class="step-detail">BBQ販売 / 知人への直販 / オンラインストア / Instagram / TikTok / TV / イベント等</div><div><span class="assignee assignee-sales">矢野智与 / 本田いちご / 椛島将太 / 前田成穂 / 山片裕介</span></div></div><div class="arrow">→</div><div class="node node-sales"><div class="step-num">S-2a</div><div class="step-title">購入リンク発行 <span class="badge-current">現状</span></div><div class="step-detail">運営が直接 or 営業経由 or スタッフ経由でリンク発行</div><div class="step-tool">📝 Googleフォーム（ToC用）リンク</div><div><span class="assignee assignee-sales">矢野智与 / 本田いちご / 椛島将太 / 前田成穂 / 山片裕介</span></div></div></div></div><div class="lane-row lane-customer"><div class="lane-label"><div><span class="icon">🙋</span>個人<br>顧客</div></div><div class="lane-content"><div class="node node-customer"><div class="step-num">S-3a</div><div class="step-title">Googleフォームで注文 <span class="badge-current">現状</span></div><div class="step-detail">ToCフォームに注文情報を入力</div><div class="step-tool">📝 Googleフォーム（ToC用）</div><div><span class="assignee assignee-customer">顧客</span></div></div></div></div><div class="dual-flow-divider"><span class="badge-future">将来</span> LINE公式経由での販売に移行（〜1ヶ月後、Googleフォーム廃止）</div><div class="lane-row lane-sales"><div class="lane-label"><div><span class="icon">👤</span>pH株式会社<br>（営業）</div></div><div class="lane-content"><div class="node node-sales"><div class="step-num">S-1b</div><div class="step-title">集客・販売活動 <span class="badge-future">将来</span></div><div class="step-detail">BBQ販売 / 知人への直販 / SNS等＋ LINE公式を主要導線に</div><div><span class="assignee assignee-sales">矢野智与 / 本田いちご / 椛島将太 / 前田成穂 / 山片裕介</span></div></div><div class="arrow">→</div><div class="node node-sales"><div class="step-num">S-2b</div><div class="step-title">LINE公式で販売導線 <span class="badge-future">将来</span></div><div class="step-detail">LINE公式→オンラインストアへ誘導<br>アフィリエイトリンク付与（販売者追跡用）</div><div class="step-tool">📱 LINE公式 / アフィリエイトリンク</div><div><span class="assignee assignee-sales">矢野智与 / 本田いちご / 椛島将太 / 前田成穂 / 山片裕介</span></div></div></div></div><div class="lane-row lane-customer"><div class="lane-label"><div><span class="icon">🙋</span>個人<br>顧客</div></div><div class="lane-content"><div class="node node-customer"><div class="step-num">S-3b</div><div class="step-title">LINE経由で注文 <span class="badge-future">将来</span></div><div class="step-detail">LINE公式→オンラインストアで注文（Googleフォーム廃止）</div><div class="step-tool">📱 LINE公式 → オンラインストア</div><div><span class="assignee assignee-customer">顧客</span></div></div></div></div><div class="phase-header" style="background:var(--phase-order)"><span class="phase-num">2</span> 受注管理 <span class="badge-auto">⚡ 自動化</span></div><div class="lane-row lane-ops"><div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div><div class="lane-content"><div class="node node-auto"><div class="step-num">1-5</div><div class="step-title">フォーム→台帳自動登録 <span class="badge-auto">⚡</span></div><div class="step-detail">フォーム送信を自動検知→受注台帳・M1に自動登録</div><div class="step-tool">📊 30_受注台帳 / M1（自動）</div><div><span class="assignee assignee-ops">自動処理</span></div></div><div class="arrow">→</div><div class="node node-ops"><div class="step-num">5a</div><div class="step-title">自動登録の確認</div><div class="step-detail">内容の正確性を検証</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div><div class="arrow">→</div><div class="node node-ops node-decision"><div class="step-num">6-10</div><div class="step-title">本数・送料・金額確定</div><div class="step-detail">14本以下=60サイズ / 15本以上=80サイズ</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div></div></div><div class="phase-header" style="background:var(--phase-billing)"><span class="phase-num">3</span> 請求 → 入金 → 出荷 → 在庫 → 月次</div><div class="lane-row lane-ops"><div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div><div class="lane-content" style="flex-wrap:nowrap;overflow-x:auto">
+<div class="node node-ops"><div class="step-num"></div><div class="step-title">請求書/Stripe発行→送付</div><div class="step-detail">振込→PDF / カード→Stripe</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div><div class="arrow">→</div><div class="node node-ops"><div class="step-num"></div><div class="step-title">入金確認・登録</div><div class="step-detail">Stripe自動入金 or 振込確認</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div><div class="arrow">→</div><div class="node node-ops"><div class="step-num"></div><div class="step-title">出荷依頼→追跡登録 <span class="badge-current">現状</span></div><div class="step-detail">パブロブラック経由で佐川発送<br>（発送元名＝パブロブラック）</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div><div class="arrow">→</div><div class="node node-ops"><div class="step-num"></div><div class="step-title">在庫/製造/月次</div><div class="step-detail">日次在庫・製造判断・月次集計</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div></div></div><div class="lane-row lane-pablo"><div class="lane-label"><div><span class="icon">🏭</span>パブロブラック</div></div><div class="lane-content"><div class="node node-pablo"><div class="step-num"></div><div class="step-title">出荷・製造</div><div class="step-detail">※卸販売タブと同一フロー</div><div><span class="assignee assignee-external">パブロブラック</span></div></div></div></div></div></div>
+<div id="tab-master" class="swimlane-wrapper"><div class="lanes">
+<div class="phase-header" style="background:#6D28D9"><span class="phase-num">M1</span> 得意先マスタ運用 <span class="badge-auto">⚡ 自動化</span></div><div class="lane-row lane-ops"><div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div><div class="lane-content"><div class="node node-auto"><div class="step-num">M1-1〜3</div><div class="step-title">新規得意先の自動登録 <span class="badge-auto">⚡</span></div><div class="step-detail">フォーム受信時にM1に未登録なら自動追加（VND-ID自動採番・会社名・担当者・電話等）</div><div class="step-tool">📊 M1_得意先マスタ（自動）</div><div><span class="assignee assignee-ops">自動処理</span></div></div><div class="arrow">→</div><div class="node node-ops"><div class="step-num">M1-4</div><div class="step-title">紹介元の記録・確認</div><div class="step-detail">「紹介元(運営)」列に正しい担当者名を記録。自動登録内容を検証</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div><div class="arrow">→</div><div class="node node-ops"><div class="step-num">M1-5</div><div class="step-title">登録内容の確認</div><div class="step-detail">会社名・住所・連絡先に誤りがないか確認、重複チェック</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div></div></div><div class="lane-row lane-ops"><div class="lane-label"><div><span class="icon">🔄</span>変更・更新</div></div><div class="lane-content">
+<div class="node node-ops"><div class="step-num">M1-6</div><div class="step-title">変更依頼の受領</div><div class="step-detail">住所変更・担当者変更・請求先変更等の連絡</div><div class="step-tool">📩 メール / LINE</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div><div class="arrow">→</div><div class="node node-ops"><div class="step-num">M1-7</div><div class="step-title">マスタ情報の更新</div><div class="step-detail">該当得意先IDを検索し変更箇所を上書き更新。住所変更時は送料への影響も確認</div><div class="step-tool">📊 M1_得意先マスタ</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div></div></div><div class="phase-header" style="background:#6D28D9"><span class="phase-num">M6</span> 配分パターン運用 <span class="badge-auto">⚡ 新規追加</span></div><div class="lane-row lane-ops"><div class="lane-label"><div><span class="icon">💰</span>報酬配分<br>設定</div></div><div class="lane-content">
+<div class="node node-ops" style="max-width:320px">
+  <div class="step-title">M6_配分パターン</div>
+  <div class="step-detail">チャネル別の個人報酬・本部固定・内部留保・製造費用単価を管理。<br>運営メンバー一覧・営業メンバー一覧・固定月額も設定。<br>報酬集計時に自動参照。</div>
+  <div class="step-tool">📊 M6_配分パターン → 61_メンバー別報酬</div>
+  <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
+</div></div></div><div class="phase-header" style="background:#6D28D9"><span class="phase-num">M4</span> 価格マスタ運用</div><div class="lane-row lane-sales"><div class="lane-label"><div><span class="icon">👤</span>pH株式会社<br>（営業）</div></div><div class="lane-content"><div class="node node-sales node-decision"><div class="step-num">M4-3</div><div class="step-title">価格変更の意思決定</div><div class="step-detail">市場状況・原価変動のほか、値下げ・特別価格時にも更新</div><div><span class="assignee assignee-sales">矢野智与 / 本田いちご / 椛島将太 / 前田成穂 / 山片裕介</span></div></div></div></div><div class="lane-row lane-ops"><div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div><div class="lane-content"><div class="node node-ops"><div class="step-num">M4-4</div><div class="step-title">旧価格レコードの終了</div><div class="step-detail">既存レコードの適用終了日を変更前日に設定、ステータスを「無効」に</div><div class="step-tool">📊 M4_価格マスタ</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div><div class="arrow">→</div><div class="node node-ops"><div class="step-num">M4-5</div><div class="step-title">新価格レコードの追加</div><div class="step-detail">新行に追記（適用開始日＝変更日、終了日＝9999-12-31）</div><div class="step-tool">📊 M4_価格マスタ</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div><div class="arrow">→</div><div class="node node-ops"><div class="step-num">M4-6</div><div class="step-title">影響範囲の確認</div><div class="step-detail">受注台帳・請求管理表で新単価が正しく反映されているか検証</div><div class="step-tool">📊 30_受注台帳 / 33_請求管理表</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div></div></div><div class="phase-header" style="background:#6D28D9"><span class="phase-num">M5</span> 決済リンクマスタ運用</div><div class="lane-row lane-ops"><div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div><div class="lane-content"><div class="node node-ops"><div class="step-num">M5-1</div><div class="step-title">Stripeで決済リンク作成</div><div class="step-detail">本数×地域の組み合わせごとにStripeで決済リンクを作成</div><div class="step-tool">🔗 Stripe管理画面</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div><div class="arrow">→</div><div class="node node-ops"><div class="step-num">M5-2</div><div class="step-title">マスタへURL登録</div><div class="step-detail">本数・地域・URLを紐付けて登録（現在128パターン）</div><div class="step-tool">📊 M5_決済リンクマスタ</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div></div></div><div class="lane-row lane-ops"><div class="lane-label"><div><span class="icon">⚠️</span>価格変更時</div></div><div class="lane-content">
+<div class="node node-ops" style="border-color:#F59E0B;border-width:2px">
+  <div class="step-num">M5-5</div>
+  <div class="step-title">全リンクの再作成 ⚠️</div>
+  <div class="step-detail">M4_価格マスタの単価変更時は<strong>全リンクの再作成が必要</strong></div>
+  <div class="step-tool">🔗 Stripe / 📊 M5 <span class="badge-tbd">未定</span></div>
+  <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
+</div></div></div></div>
 
-    <div class="phase-header" style="background:var(--phase-order)">
-      <span class="phase-num">2</span> 受注管理
-    </div>
-    <div class="lane-row lane-ops">
-      <div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div>
-      <div class="lane-content">
-        <div class="node node-ops">
-          <div class="step-num">1</div>
-          <div class="step-title">新規受注の検知</div>
-          <div class="step-detail">自動通知メールで受注を認識</div>
-          <div class="step-tool">📩 通知メール</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-num">2-3</div>
-          <div class="step-title">チャネル判定・受注特定</div>
-          <div class="step-detail">フォーム種別を確認し、変換シートで該当行を特定</div>
-          <div class="step-tool">📊 21〜24_変換シート</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-num">4</div>
-          <div class="step-title">必須項目チェック</div>
-          <div class="step-detail">数量・住所・支払方法・連絡先を確認</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-num">5</div>
-          <div class="step-title">受注台帳へ登録</div>
-          <div class="step-detail">値として貼り付け→受注ID自動採番</div>
-          <div class="step-tool">📊 30_受注台帳</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops node-decision">
-          <div class="step-num">6-8</div>
-          <div class="step-title">本数・梱包・送料確認</div>
-          <div class="step-detail">箱数/サイズ判定、送料マスタと突合</div>
-          <div class="step-tool">📊 M2_送料マスタ</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-num">10</div>
-          <div class="step-title">合計金額の確定</div>
-          <div class="step-detail">商品代＋送料＝合計を確認</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="phase-header" style="background:var(--phase-billing)">
-      <span class="phase-num">3</span> 請求管理
-    </div>
-    <div class="lane-row lane-ops">
-      <div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div>
-      <div class="lane-content">
-        <div class="node node-ops">
-          <div class="step-num">11</div>
-          <div class="step-title">請求レコード確認</div>
-          <div class="step-detail">請求IDが自動生成されたことを確認</div>
-          <div class="step-tool">📊 33_請求管理表</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops node-decision">
-          <div class="step-num">12</div>
-          <div class="step-title">支払方法の判定</div>
-          <div class="step-detail">銀行振込 → PDF請求書<br>カード → Stripeリンク</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-num">13-15</div>
-          <div class="step-title">請求書/リンク作成</div>
-          <div class="step-detail">PDF作成→Drive格納 or Stripeリンク発行</div>
-          <div class="step-tool">📁 Google Drive / Stripe</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-num">16-17</div>
-          <div class="step-title">請求送付</div>
-          <div class="step-detail">メールで送付、ステータス「送付済」に更新</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="phase-header" style="background:var(--phase-payment)">
-      <span class="phase-num">4</span> 入金管理
-    </div>
-    <div class="lane-row lane-ops">
-      <div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div>
-      <div class="lane-content">
-        <div class="node node-ops">
-          <div class="step-num">18</div>
-          <div class="step-title">入金待ち確認</div>
-          <div class="step-detail">未回収額の残る請求を毎日チェック</div>
-          <div class="step-tool">📊 33_請求管理表</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-num">19-20</div>
-          <div class="step-title">入金特定・登録</div>
-          <div class="step-detail">銀行/Stripeで入金確認、入金台帳に登録</div>
-          <div class="step-tool">📊 31_入金</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-num">21</div>
-          <div class="step-title">入金反映確認</div>
-          <div class="step-detail">未回収=0 → 「入金済」に更新</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="phase-header" style="background:var(--phase-ship)">
-      <span class="phase-num">5</span> 出荷管理
-    </div>
-    <div class="lane-row lane-ops">
-      <div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div>
-      <div class="lane-content">
-        <div class="node node-ops">
-          <div class="step-num">22</div>
-          <div class="step-title">出荷対象の確定</div>
-          <div class="step-detail">入金済の受注のみを出荷対象に</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-num">23-24</div>
-          <div class="step-title">出荷登録・依頼書生成</div>
-          <div class="step-detail">出荷台帳に登録、依頼書を自動生成</div>
-          <div class="step-tool">📊 32_出荷 / テンプレート</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-num">25</div>
-          <div class="step-title">出荷依頼送付</div>
-          <div class="step-detail">パブロブラック／佐川急便へ送付</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="lane-row lane-pablo">
-      <div class="lane-label"><div><span class="icon">🏭</span>パブロブラック<br>／<br>🚚 佐川急便</div></div>
-      <div class="lane-content">
-        <div class="node node-pablo">
-          <div class="step-num">—</div>
-          <div class="step-title">出荷作業</div>
-          <div class="step-detail">梱包・配送手配を実施</div>
-          <div><span class="assignee assignee-external">パブロブラック / 佐川急便</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-pablo">
-          <div class="step-num">26</div>
-          <div class="step-title">追跡番号連絡</div>
-          <div class="step-detail">追跡番号の共有有無・方法は現時点で未定</div>
-          <div class="step-tool"><span class="badge-tbd">未定</span></div>
-          <div><span class="assignee assignee-external">パブロブラック / 佐川急便</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="lane-row lane-ops">
-      <div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div>
-      <div class="lane-content">
-        <div class="node node-ops">
-          <div class="step-num">26</div>
-          <div class="step-title">追跡番号登録・完了</div>
-          <div class="step-detail">追跡番号を受領次第登録、ステータス更新</div>
-          <div class="step-tool">📊 32_出荷 <span class="badge-tbd">要確認</span></div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="phase-header" style="background:var(--phase-inv)">
-      <span class="phase-num">6</span> 在庫・製造管理（日次/不定期）
-    </div>
-    <div class="lane-row lane-ops">
-      <div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div>
-      <div class="lane-content">
-        <div class="node node-ops">
-          <div class="step-num">27</div>
-          <div class="step-title">日次在庫確認</div>
-          <div class="step-detail">理論在庫・出荷可能数をチェック</div>
-          <div class="step-tool">📊 41_日別在庫推移</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops node-decision">
-          <div class="step-num">29</div>
-          <div class="step-title">製造判断</div>
-          <div class="step-detail">出荷可能在庫 &lt; 700本？<br>→ 1,400本（100箱）を発注</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-num">30-31</div>
-          <div class="step-title">製造依頼</div>
-          <div class="step-detail">製造依頼を起票、パブロブラックへ送付</div>
-          <div class="step-tool">📊 50_製造依頼管理表</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="lane-row lane-pablo">
-      <div class="lane-label"><div><span class="icon">🏭</span>パブロブラック</div></div>
-      <div class="lane-content">
-        <div class="node node-pablo">
-          <div class="step-num">—</div>
-          <div class="step-title">製造実施</div>
-          <div class="step-detail">製造・完成後に入庫連絡</div>
-          <div><span class="assignee assignee-external">パブロブラック</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="lane-row lane-ops">
-      <div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div>
-      <div class="lane-content">
-        <div class="node node-ops">
-          <div class="step-num">32</div>
-          <div class="step-title">入庫登録</div>
-          <div class="step-detail">入庫日・入庫数を登録</div>
-          <div class="step-tool">📊 40_入庫管理表</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-num">28</div>
-          <div class="step-title">棚卸実在庫入力（月次・月末）</div>
-          <div class="step-detail">月末に実在庫数を入力（月次棚卸）</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="phase-header" style="background:var(--phase-monthly)">
-      <span class="phase-num">7</span> 月次管理
-    </div>
-    <div class="lane-row lane-ops">
-      <div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div>
-      <div class="lane-content">
-        <div class="node node-ops">
-          <div class="step-num">33</div>
-          <div class="step-title">月次集計・報告</div>
-          <div class="step-detail">売上・入金・未回収・在庫を集計、報告資料を作成・共有</div>
-          <div class="step-tool">📊 60_月次サマリ</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-      </div>
-    </div>
+<div style="margin-top:20px;padding:20px;background:white;border-radius:12px;border:1px solid #E2E8F0">
+  <h3 style="font-size:14px;font-weight:700;margin-bottom:12px">🔗 マスタ間の依存関係</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px">
+    <div style="padding:12px 16px;background:#F8FAFC;border-radius:8px;border-left:3px solid #6D28D9;font-size:12px;line-height:1.6"><strong>M1 → 受注台帳・61_メンバー別報酬</strong><br>得意先マスタの紹介元(運営)が報酬計算の担当者割当に使用される。自動参照。</div>
+    <div style="padding:12px 16px;background:#F8FAFC;border-radius:8px;border-left:3px solid #6D28D9;font-size:12px;line-height:1.6"><strong>M6 → 61_メンバー別報酬</strong><br>配分パターン（個人報酬・本部固定・内部留保単価）を自動で読み込み報酬集計に使用。</div>
+    <div style="padding:12px 16px;background:#F8FAFC;border-radius:8px;border-left:3px solid #6D28D9;font-size:12px;line-height:1.6"><strong>M4 → 受注台帳・請求管理表・M5</strong><br>価格マスタの単価が受注・請求に自動反映。価格変更時はM5の決済リンクも全て再作成が必要。</div>
   </div>
 </div>
+</div>
+<div id="tab-payment" class="swimlane-wrapper"><div class="lanes">
+<div class="phase-header" style="background:#9333EA"><span class="phase-num">1</span> 立替経費の精算</div><div class="lane-row lane-customer"><div class="lane-label"><div><span class="icon">👥</span>全メンバー</div></div><div class="lane-content"><div class="node node-customer"><div class="step-num">E-1〜2</div><div class="step-title">経費発生→管理表に記入</div><div class="step-detail">業務上の立替支出→領収書保管→経費管理表に記入（「精算待ち」）</div><div><span class="assignee assignee-sales">全メンバー</span></div></div></div></div><div class="lane-row lane-ops"><div class="lane-label"><div><span class="icon">🔐</span>管理者<br>（椛島/ひっと）</div></div><div class="lane-content">
+<div class="node node-ops node-decision"><div class="step-num">E-3</div><div class="step-title">経費の確認・承認</div><div class="step-detail">領収書確認→承認→「支払予定」に更新</div><div><span class="assignee assignee-ops">椛島 / ひっと</span></div></div><div class="arrow">→</div><div class="node node-ops"><div class="step-num">E-4</div><div class="step-title">振込実行</div><div class="step-detail">住信SBI→各メンバー個人口座へ振込</div><div class="step-tool">🏦 住信SBI 📅 翌月15日（仮）</div><div><span class="assignee assignee-ops">椛島 / ひっと</span></div></div></div></div><div class="phase-header" style="background:#BE123C"><span class="phase-num">2</span> パブロブラックへの製造費（前払い）</div><div class="lane-row lane-ops"><div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div><div class="lane-content"><div class="node node-ops"><div class="step-num">P-2〜4</div><div class="step-title">請求確認→承認→振込（前払い）</div><div class="step-detail">パブロブラックの請求書を確認→椛島/ひっとが承認→住信SBIで振込</div><div class="step-tool">🏦 住信SBI 📅 請求後速やかに</div><div><span class="assignee assignee-ops">椛島 / ひっと</span></div></div></div></div><div class="phase-header" style="background:#6366F1"><span class="phase-num">3</span> Stripe決済手数料（自動控除）</div><div class="lane-row lane-ops"><div class="lane-label"><div><span class="icon">💳</span>Stripe<br>（自動）</div></div><div class="lane-content">
+<div class="node node-ops"><div class="step-num">ST-1〜2</div><div class="step-title">手数料自動控除＋月次集計</div><div class="step-detail">決済時3.6%自動控除。月次でStripe管理画面から合計を確認→経費管理表に記録</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div></div></div><div class="phase-header" style="background:#0891B2"><span class="phase-num">4</span> メンバー報酬（本部固定＋成果連動） <span class="badge-auto">⚡ 自動化</span></div><div class="lane-row lane-ops"><div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div><div class="lane-content"><div class="node node-auto"><div class="step-num">R-1〜4</div><div class="step-title">報酬自動集計 <span class="badge-auto">⚡</span></div><div class="step-detail">M6_配分パターンに基づき自動集計：<br>① M1の紹介元(運営)でメンバー割当<br>② チャネル別単価で個人報酬算出<br>③ 本部固定＝運営3万円＋営業均等割り</div><div class="step-tool">📊 M6 / M1 / 30_受注台帳 → 61_メンバー別報酬</div><div><span class="assignee assignee-ops">自動処理</span></div></div></div></div><div class="lane-row lane-ops"><div class="lane-label"><div><span class="icon">🔐</span>管理者<br>（椛島/ひっと）</div></div><div class="lane-content">
+<div class="node node-ops"><div class="step-num">R-5</div><div class="step-title">報酬明細の確認</div><div class="step-detail">61_メンバー別報酬シートの自動集計結果を確認</div><div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div></div><div class="arrow">→</div><div class="node node-ops node-decision"><div class="step-num">R-6</div><div class="step-title">報酬額の承認</div><div class="step-detail">椛島が計算結果を確認し承認</div><div><span class="assignee assignee-ops">椛島</span></div></div><div class="arrow">→</div><div class="node node-ops"><div class="step-num">R-7</div><div class="step-title">振込実行</div><div class="step-detail">住信SBI→各メンバー口座へ振込</div><div class="step-tool">🏦 住信SBI 📅 翌月15日（仮）</div><div><span class="assignee assignee-ops">椛島 / ひっと</span></div></div></div></div></div>
 
-<!-- ===================== 代理店販売 ===================== -->
-<div id="tab-agent" class="swimlane-wrapper">
-  <div class="lanes">
-    <div class="phase-header" style="background:var(--phase-sales-flow)">
-      <span class="phase-num">1</span> 営業活動（代理店経由）
+<div style="margin-top:16px;padding:20px;background:white;border-radius:12px;border:1px solid #E2E8F0">
+  <h3 style="font-size:14px;font-weight:700;margin-bottom:12px">💰 配分パターン①（現行）— M6_配分パターンシートで管理</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div>
+      <h4 style="font-size:12px;font-weight:600;margin-bottom:8px;color:#4338CA">ToB（代理店・業者初回・業者2回目）— 粗利300円/本</h4>
+      <table style="width:100%;border-collapse:collapse;font-size:11px">
+        <tr style="background:#EEF2FF"><td style="padding:4px 8px;border:1px solid #E2E8F0">個人報酬</td><td style="padding:4px 8px;border:1px solid #E2E8F0;text-align:right"><strong>100円</strong></td></tr>
+        <tr><td style="padding:4px 8px;border:1px solid #E2E8F0">本部固定</td><td style="padding:4px 8px;border:1px solid #E2E8F0;text-align:right"><strong>50円</strong></td></tr>
+        <tr style="background:#EEF2FF"><td style="padding:4px 8px;border:1px solid #E2E8F0">内部留保</td><td style="padding:4px 8px;border:1px solid #E2E8F0;text-align:right"><strong>50円</strong></td></tr>
+        <tr><td style="padding:4px 8px;border:1px solid #E2E8F0">製造費用</td><td style="padding:4px 8px;border:1px solid #E2E8F0;text-align:right"><strong>100円</strong></td></tr>
+      </table>
     </div>
-    <div class="lane-row lane-sales">
-      <div class="lane-label"><div><span class="icon">👤</span>pH株式会社<br>（営業）</div></div>
-      <div class="lane-content">
-        <div class="node node-sales">
-          <div class="step-num">S-1</div>
-          <div class="step-title">代理店開拓・関係構築</div>
-          <div class="step-detail">代理店候補へアプローチ、取引条件の提示</div>
-          <div><span class="assignee assignee-sales">矢野 / いちご / 椛島 / なる / 山片</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-sales">
-          <div class="step-num">S-2</div>
-          <div class="step-title">商談・取扱い提案</div>
-          <div class="step-detail">営業資料・POP・サンプルで取扱いを提案</div>
-          <div class="step-tool">📄 営業資料PDF / POP / 🎁 サンプル</div>
-          <div><span class="assignee assignee-sales">矢野 / いちご / 椛島 / なる / 山片</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-sales node-decision">
-          <div class="step-num">S-3</div>
-          <div class="step-title">掛率・条件交渉</div>
-          <div class="step-detail">卸掛率・最低ロット・支払サイトを合意</div>
-          <div><span class="assignee assignee-sales">矢野 / いちご / 椛島 / なる / 山片</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-sales">
-          <div class="step-num">S-4</div>
-          <div class="step-title">代理店契約・登録</div>
-          <div class="step-detail">代理店として取引開始を確定</div>
-          <div><span class="assignee assignee-sales">矢野 / いちご / 椛島 / なる / 山片</span></div>
-        </div>
-      </div>
+    <div>
+      <h4 style="font-size:12px;font-weight:600;margin-bottom:8px;color:#EA580C">ToC（直販）— 粗利900円/本</h4>
+      <table style="width:100%;border-collapse:collapse;font-size:11px">
+        <tr style="background:#FFF7ED"><td style="padding:4px 8px;border:1px solid #E2E8F0">個人報酬</td><td style="padding:4px 8px;border:1px solid #E2E8F0;text-align:right"><strong>450円</strong></td></tr>
+        <tr><td style="padding:4px 8px;border:1px solid #E2E8F0">本部固定</td><td style="padding:4px 8px;border:1px solid #E2E8F0;text-align:right"><strong>50円</strong></td></tr>
+        <tr style="background:#FFF7ED"><td style="padding:4px 8px;border:1px solid #E2E8F0">内部留保</td><td style="padding:4px 8px;border:1px solid #E2E8F0;text-align:right"><strong>100円</strong></td></tr>
+        <tr><td style="padding:4px 8px;border:1px solid #E2E8F0">製造費用</td><td style="padding:4px 8px;border:1px solid #E2E8F0;text-align:right"><strong>300円</strong></td></tr>
+      </table>
     </div>
-    <div class="lane-row lane-customer">
-      <div class="lane-label"><div><span class="icon">🤝</span>代理店</div></div>
-      <div class="lane-content">
-        <div class="node node-customer">
-          <div class="step-num">S-5</div>
-          <div class="step-title">エンド顧客へ営業</div>
-          <div class="step-detail">代理店独自のルートで販売活動</div>
-          <div><span class="assignee assignee-customer">代理店</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-customer">
-          <div class="step-num">S-6</div>
-          <div class="step-title">Googleフォーム発注</div>
-          <div class="step-detail">代理店フォームから注文を入力</div>
-          <div class="step-tool">📝 Googleフォーム（代理店用）</div>
-          <div><span class="assignee assignee-customer">代理店</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="phase-header" style="background:var(--phase-order)">
-      <span class="phase-num">2</span> 受注管理
-    </div>
-    <div class="lane-row lane-ops">
-      <div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div>
-      <div class="lane-content">
-        <div class="node node-ops">
-          <div class="step-num">1</div>
-          <div class="step-title">新規受注の検知</div>
-          <div class="step-detail">自動通知メールで受注を認識</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-num">2-5</div>
-          <div class="step-title">チャネル判定→台帳登録</div>
-          <div class="step-detail">代理店フォーム確認→必須項目チェック→受注台帳登録</div>
-          <div class="step-tool">📊 21〜24_変換 / 30_受注台帳</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-num">6-10</div>
-          <div class="step-title">本数・送料・金額確定</div>
-          <div class="step-detail">梱包サイズ→送料確認→合計金額確定</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="phase-header" style="background:var(--phase-billing)">
-      <span class="phase-num">3</span> 請求管理 → <span class="phase-num">4</span> 入金 → <span class="phase-num">5</span> 出荷 → <span class="phase-num">6</span> 在庫・製造 → <span class="phase-num">7</span> 月次
-    </div>
-    <div class="lane-row lane-ops">
-      <div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div>
-      <div class="lane-content" style="flex-wrap:nowrap;overflow-x:auto">
-        <div class="node node-ops">
-          <div class="step-title">請求書/Stripe発行→送付</div>
-          <div class="step-detail">支払方法別に発行</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-title">入金確認・登録</div>
-          <div class="step-detail">入金済→出荷可能に</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-title">出荷依頼→追跡登録</div>
-          <div class="step-detail">パブロブラック／佐川急便へ依頼</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-title">在庫/製造/月次</div>
-          <div class="step-detail">日次在庫・製造判断・月次集計</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="lane-row lane-pablo">
-      <div class="lane-label"><div><span class="icon">🏭</span>パブロブラック<br>／<br>🚚 佐川急便</div></div>
-      <div class="lane-content">
-        <div class="node node-pablo">
-          <div class="step-title">出荷・製造</div>
-          <div class="step-detail">※卸販売タブと同一フロー</div>
-          <div><span class="assignee assignee-external">パブロブラック / 佐川急便</span></div>
-        </div>
-      </div>
-    </div>
+  </div>
+  <div style="margin-top:12px;padding:10px 14px;background:#F0F9FF;border-radius:8px;font-size:11px;line-height:1.6">
+    <strong>本部固定の配分ルール：</strong>運営メンバー（ひっと）に月額3万円を先に確保。残額（上振れ分）を営業メンバー5名（矢野智与 / 本田いちご / 椛島将太 / 前田成穂 / 山片裕介）で均等割り。<br>
+    <strong>⚡ 自動化：</strong>報酬集計は自動計算→ 61_メンバー別報酬シートに出力。
   </div>
 </div>
-
-<!-- ===================== ToC販売 ===================== -->
-<div id="tab-toc" class="swimlane-wrapper">
-  <div class="lanes">
-    <div class="phase-header" style="background:var(--phase-sales-flow)">
-      <span class="phase-num">1</span> 集客・販売活動（ToC）
-    </div>
-    <div class="dual-flow-divider">
-      <span class="badge-current">現状</span> Googleフォーム経由での販売
-    </div>
-    <div class="lane-row lane-sales">
-      <div class="lane-label"><div><span class="icon">👤</span>pH株式会社<br>（営業）</div></div>
-      <div class="lane-content">
-        <div class="node node-sales">
-          <div class="step-num">S-1a</div>
-          <div class="step-title">集客・販売活動 <span class="badge-current">現状</span></div>
-          <div class="step-detail">BBQ販売 / 知人への直販 / オンラインストア / Instagram / TikTok / TV / イベント等</div>
-          <div><span class="assignee assignee-sales">矢野 / いちご / 椛島 / なる / 山片</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-sales">
-          <div class="step-num">S-2a</div>
-          <div class="step-title">購入リンク発行 <span class="badge-current">現状</span></div>
-          <div class="step-detail">運営が直接 or 営業A経由 or スタッフ経由でリンク発行</div>
-          <div class="step-tool">📝 Googleフォーム（ToC用）リンク</div>
-          <div><span class="assignee assignee-sales">矢野 / いちご / 椛島 / なる / 山片</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="lane-row lane-customer">
-      <div class="lane-label"><div><span class="icon">🙋</span>個人<br>顧客</div></div>
-      <div class="lane-content">
-        <div class="node node-customer">
-          <div class="step-num">S-3a</div>
-          <div class="step-title">Googleフォームで注文 <span class="badge-current">現状</span></div>
-          <div class="step-detail">ToCフォームに注文情報を入力</div>
-          <div class="step-tool">📝 Googleフォーム（ToC用）</div>
-          <div><span class="assignee assignee-customer">顧客</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="dual-flow-divider">
-      <span class="badge-future">将来（〜1ヶ月後）</span> LINE公式経由での販売に移行（Googleフォーム廃止）
-    </div>
-    <div class="lane-row lane-sales">
-      <div class="lane-label"><div><span class="icon">👤</span>pH株式会社<br>（営業）</div></div>
-      <div class="lane-content">
-        <div class="node node-sales">
-          <div class="step-num">S-1b</div>
-          <div class="step-title">集客・販売活動 <span class="badge-future">将来</span></div>
-          <div class="step-detail">BBQ販売 / 知人への直販 / オンラインストア / SNS等<br>＋ LINE公式を主要導線に</div>
-          <div><span class="assignee assignee-sales">矢野 / いちご / 椛島 / なる / 山片</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-sales">
-          <div class="step-num">S-2b</div>
-          <div class="step-title">LINE公式で販売導線 <span class="badge-future">将来</span></div>
-          <div class="step-detail">LINE公式→オンラインストアへ誘導<br>アフィリエイトリンク付与（販売者追跡用）</div>
-          <div class="step-tool">📱 LINE公式 / アフィリエイトリンク</div>
-          <div><span class="assignee assignee-sales">矢野 / いちご / 椛島 / なる / 山片</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="lane-row lane-customer">
-      <div class="lane-label"><div><span class="icon">🙋</span>個人<br>顧客</div></div>
-      <div class="lane-content">
-        <div class="node node-customer">
-          <div class="step-num">S-3b</div>
-          <div class="step-title">LINE経由で注文 <span class="badge-future">将来</span></div>
-          <div class="step-detail">LINE公式→オンラインストアで注文（Googleフォーム廃止）</div>
-          <div class="step-tool">📱 LINE公式 → オンラインストア</div>
-          <div><span class="assignee assignee-customer">顧客</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="phase-header" style="background:var(--phase-order)">
-      <span class="phase-num">2</span> 受注管理
-    </div>
-    <div class="lane-row lane-ops">
-      <div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div>
-      <div class="lane-content">
-        <div class="node node-ops">
-          <div class="step-num">1</div>
-          <div class="step-title">新規受注の検知</div>
-          <div class="step-detail"><span class="badge-current">現状</span> 通知メール<br><span class="badge-future">将来</span> ストア管理画面</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-num">2-5</div>
-          <div class="step-title">チャネル判定→台帳登録</div>
-          <div class="step-detail">フォーム/ストア確認→必須項目チェック→受注台帳登録</div>
-          <div class="step-tool">📊 21〜24_変換 / 30_受注台帳</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops node-decision">
-          <div class="step-num">6-10</div>
-          <div class="step-title">本数・送料・金額確定</div>
-          <div class="step-detail">14本以下=60サイズ / 15本以上=80サイズ</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="phase-header" style="background:var(--phase-billing)">
-      <span class="phase-num">3</span> 請求管理
-    </div>
-    <div class="lane-row lane-ops">
-      <div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div>
-      <div class="lane-content">
-        <div class="node node-ops">
-          <div class="step-num">11-12</div>
-          <div class="step-title">請求レコード確認・支払判定</div>
-          <div class="step-detail">請求ID生成確認、支払方法の分岐</div>
-          <div class="step-tool">📊 33_請求管理表</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops node-decision">
-          <div class="step-num">13-15</div>
-          <div class="step-title">請求書/Stripeリンク作成</div>
-          <div class="step-detail">振込→PDF / カード→Stripe</div>
-          <div class="step-tool">📁 Drive / Stripe</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-num">16-17</div>
-          <div class="step-title">請求送付</div>
-          <div class="step-detail">メールで送付→「送付済」</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="phase-header" style="background:var(--phase-payment)">
-      <span class="phase-num">4</span> 入金管理 → <span class="phase-num">5</span> 出荷 → <span class="phase-num">6</span> 在庫・製造 → <span class="phase-num">7</span> 月次
-    </div>
-    <div class="lane-row lane-ops">
-      <div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div>
-      <div class="lane-content" style="flex-wrap:nowrap;overflow-x:auto">
-        <div class="node node-ops">
-          <div class="step-title">入金確認・登録</div>
-          <div class="step-detail">Stripe自動入金 or 振込確認</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-title">出荷対象確定→依頼</div>
-          <div class="step-detail">入金済のみ出荷、依頼書送付</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-title">追跡番号登録→完了</div>
-          <div class="step-detail">出荷済/納品済に更新</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-title">在庫/製造/月次</div>
-          <div class="step-detail">日次在庫・製造判断・月次集計</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="lane-row lane-pablo">
-      <div class="lane-label"><div><span class="icon">🏭</span>パブロブラック<br>／<br>🚚 佐川急便</div></div>
-      <div class="lane-content">
-        <div class="node node-pablo">
-          <div class="step-title">出荷・製造</div>
-          <div class="step-detail">※卸販売タブと同一フロー</div>
-          <div><span class="assignee assignee-external">パブロブラック / 佐川急便</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
 </div>
 
-<!-- ===================== マスタ運用 ===================== -->
-<div id="tab-master" class="swimlane-wrapper">
-  <div class="lanes">
-    <!-- M1_得意先マスタ -->
-    <div class="phase-header" style="background:#6D28D9">
-      <span class="phase-num">M1</span> 得意先マスタ運用
-    </div>
-    <div class="lane-row lane-ops">
-      <div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div>
-      <div class="lane-content">
-        <div class="node node-ops">
-          <div class="step-num">M1-1</div>
-          <div class="step-title">新規得意先の発生検知</div>
-          <div class="step-detail">新規受注時、M1に未登録の顧客かを確認</div>
-          <div class="step-tool">📊 30_受注台帳 / M1</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-num">M1-2</div>
-          <div class="step-title">得意先IDの採番</div>
-          <div class="step-detail">VND-XXXXX形式で自動採番</div>
-          <div class="step-tool">📊 M1_得意先マスタ</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-num">M1-3</div>
-          <div class="step-title">得意先情報の入力</div>
-          <div class="step-detail">会社名・担当者・電話・メール・住所・請求先・ToC/ToBを入力</div>
-          <div class="step-tool">📊 M1_得意先マスタ</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-num">M1-4</div>
-          <div class="step-title">紹介元の記録</div>
-          <div class="step-detail">誰経由の顧客かを「紹介元(運営)」列に記録</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-num">M1-5</div>
-          <div class="step-title">登録内容の確認</div>
-          <div class="step-detail">会社名・住所・連絡先に誤りがないか確認、重複チェック</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-      </div>
-    </div>
-    <!-- M1 変更 -->
-    <div class="lane-row lane-ops">
-      <div class="lane-label"><div><span class="icon">🔄</span>変更・更新</div></div>
-      <div class="lane-content">
-        <div class="node node-ops">
-          <div class="step-num">M1-6</div>
-          <div class="step-title">変更依頼の受領</div>
-          <div class="step-detail">住所変更・担当者変更・請求先変更等の連絡</div>
-          <div class="step-tool">📩 メール / LINE</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-num">M1-7</div>
-          <div class="step-title">マスタ情報の更新</div>
-          <div class="step-detail">該当得意先IDを検索し変更箇所を上書き更新。住所変更時は送料への影響も確認</div>
-          <div class="step-tool">📊 M1_得意先マスタ</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- M4_価格マスタ -->
-    <div class="phase-header" style="background:#6D28D9">
-      <span class="phase-num">M4</span> 価格マスタ運用
-    </div>
-    <div class="lane-row lane-sales">
-      <div class="lane-label"><div><span class="icon">👤</span>pH株式会社<br>（営業）</div></div>
-      <div class="lane-content">
-        <div class="node node-sales node-decision">
-          <div class="step-num">M4-3</div>
-          <div class="step-title">価格変更の意思決定</div>
-          <div class="step-detail">市場状況・原価変動のほか、値下げ・特別価格での提供時にも価格マスタを更新</div>
-          <div><span class="assignee assignee-sales">矢野 / いちご / 椛島 / なる / 山片</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="lane-row lane-ops">
-      <div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div>
-      <div class="lane-content">
-        <div class="node node-ops">
-          <div class="step-num">M4-4</div>
-          <div class="step-title">旧価格レコードの終了</div>
-          <div class="step-detail">既存レコードの適用終了日を変更前日に設定、ステータスを「無効」に<br>※旧レコードは削除しない（履歴保持）</div>
-          <div class="step-tool">📊 M4_価格マスタ</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-num">M4-5</div>
-          <div class="step-title">新価格レコードの追加</div>
-          <div class="step-detail">新行に追記（適用開始日＝変更日、終了日＝9999-12-31、ステータス＝有効）</div>
-          <div class="step-tool">📊 M4_価格マスタ</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-num">M4-6</div>
-          <div class="step-title">影響範囲の確認</div>
-          <div class="step-detail">受注台帳・請求管理表で新単価が正しく反映されているか検証</div>
-          <div class="step-tool">📊 30_受注台帳 / 33_請求管理表</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-      </div>
-    </div>
-    <!-- M4 現状 -->
-    <div class="lane-row lane-ops">
-      <div class="lane-label"><div><span class="icon">📝</span>現在の<br>登録内容</div></div>
-      <div class="lane-content">
-        <div class="node node-ops" style="max-width:320px">
-          <div class="step-title">現在有効な価格</div>
-          <div class="step-detail">
-            <strong>PR001</strong> 卸（ToB）：600円（税抜）/ 本<br>
-            <strong>PR002</strong> 小売（ToC）：1,200円（税抜）/ 本<br>
-            適用開始：2026-02-01 ｜ ステータス：有効
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- M5_決済リンクマスタ -->
-    <div class="phase-header" style="background:#6D28D9">
-      <span class="phase-num">M5</span> 決済リンクマスタ運用
-    </div>
-    <div class="lane-row lane-ops">
-      <div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div>
-      <div class="lane-content">
-        <div class="node node-ops">
-          <div class="step-num">M5-1</div>
-          <div class="step-title">Stripeで決済リンク作成</div>
-          <div class="step-detail">本数×地域の組み合わせごとにStripeで決済リンクを作成</div>
-          <div class="step-tool">🔗 Stripe管理画面</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-num">M5-2</div>
-          <div class="step-title">マスタへURL登録</div>
-          <div class="step-detail">本数・地域・URLを紐付けて登録（現在128パターン）</div>
-          <div class="step-tool">📊 M5_決済リンクマスタ</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="lane-row lane-ops">
-      <div class="lane-label"><div><span class="icon">➕</span>リンク追加<br>／再作成</div></div>
-      <div class="lane-content">
-        <div class="node node-ops node-decision">
-          <div class="step-num">M5-3</div>
-          <div class="step-title">新パターンの発生検知</div>
-          <div class="step-detail">新しい本数×地域の組み合わせで注文が入り、リンクがマスタにない場合</div>
-          <div class="step-tool">📊 33_請求メール / M5</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-num">M5-4</div>
-          <div class="step-title">Stripeで新リンク作成→登録</div>
-          <div class="step-detail">不足分の決済リンクを発行しマスタに追記</div>
-          <div class="step-tool">🔗 Stripe / 📊 M5</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="lane-row lane-ops">
-      <div class="lane-label"><div><span class="icon">⚠️</span>価格変更時</div></div>
-      <div class="lane-content">
-        <div class="node node-ops" style="border-color:#F59E0B;border-width:2px">
-          <div class="step-num">M5-5</div>
-          <div class="step-title">全リンクの再作成 ⚠️</div>
-          <div class="step-detail">M4_価格マスタの単価変更時は、全決済リンクの金額が変わるため<strong>全リンクの再作成が必要</strong></div>
-          <div class="step-tool">🔗 Stripe / 📊 M5 <span class="badge-tbd">影響大</span></div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- マスタ間の依存関係ノート -->
-  <div style="margin-top:20px;padding:20px;background:white;border-radius:12px;border:1px solid #E2E8F0">
-    <h3 style="font-size:14px;font-weight:700;margin-bottom:12px">🔗 マスタ間の依存関係</h3>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px">
-      <div style="padding:12px 16px;background:#F8FAFC;border-radius:8px;border-left:3px solid #6D28D9;font-size:12px;line-height:1.6">
-        <strong>M1 → 受注台帳・請求管理表</strong><br>
-        得意先マスタの情報が受注台帳・請求管理表から自動参照される。住所変更は送料にも影響。
-      </div>
-      <div style="padding:12px 16px;background:#F8FAFC;border-radius:8px;border-left:3px solid #6D28D9;font-size:12px;line-height:1.6">
-        <strong>M4 → 受注台帳・請求管理表・M5</strong><br>
-        価格マスタの単価が受注・請求に自動反映。価格変更時はM5の決済リンクも全て再作成が必要。
-      </div>
-      <div style="padding:12px 16px;background:#F8FAFC;border-radius:8px;border-left:3px solid #6D28D9;font-size:12px;line-height:1.6">
-        <strong>M5 → 請求メール</strong><br>
-        本数×地域で決済リンクURLが自動取得される。カード決済の請求時に参照。
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ===================== 支払運用 ===================== -->
-<div id="tab-payment" class="swimlane-wrapper">
-  <div class="lanes">
-    <!-- ① 立替経費 -->
-    <div class="phase-header" style="background:#9333EA">
-      <span class="phase-num">1</span> 立替経費の精算
-    </div>
-    <div class="lane-row lane-customer">
-      <div class="lane-label"><div><span class="icon">👥</span>全メンバー</div></div>
-      <div class="lane-content">
-        <div class="node node-customer">
-          <div class="step-num">E-1</div>
-          <div class="step-title">経費発生・領収書保管</div>
-          <div class="step-detail">業務上の立替支出→領収書を保管</div>
-          <div><span class="assignee assignee-sales">全メンバー</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-customer">
-          <div class="step-num">E-2</div>
-          <div class="step-title">経費管理表に記入</div>
-          <div class="step-detail">区分「立替経費」で1行追加。精算ステータス＝「精算待ち」</div>
-          <div class="step-tool">📊 買掛金・経費管理表</div>
-          <div><span class="assignee assignee-sales">全メンバー</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="lane-row lane-ops">
-      <div class="lane-label"><div><span class="icon">🔐</span>管理者<br>（椛島/ひっと）</div></div>
-      <div class="lane-content">
-        <div class="node node-ops node-decision">
-          <div class="step-num">E-3</div>
-          <div class="step-title">経費の確認・承認</div>
-          <div class="step-detail">領収書確認→承認→「支払予定」に更新</div>
-          <div class="step-tool">📅 月末締め（仮）</div>
-          <div><span class="assignee assignee-ops">椛島 / ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-num">E-4</div>
-          <div class="step-title">振込実行</div>
-          <div class="step-detail">住信SBI→各メンバー個人口座へ振込</div>
-          <div class="step-tool">🏦 住信SBIネット銀行 📅 翌月15日（仮）</div>
-          <div><span class="assignee assignee-ops">椛島 / ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-num">E-5</div>
-          <div class="step-title">ステータス「精算完了」</div>
-          <div><span class="assignee assignee-ops">椛島 / ひっと</span></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ③ パブロブラック製造費 -->
-    <div class="phase-header" style="background:#BE123C">
-      <span class="phase-num">2</span> パブロブラックへの製造費（前払い）
-    </div>
-    <div class="lane-row lane-pablo">
-      <div class="lane-label"><div><span class="icon">🏭</span>パブロブラック</div></div>
-      <div class="lane-content">
-        <div class="node node-pablo">
-          <div class="step-num">P-1</div>
-          <div class="step-title">請求書発行</div>
-          <div class="step-detail">製造依頼受領時に請求書を発行</div>
-          <div><span class="assignee assignee-external">パブロブラック</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="lane-row lane-ops">
-      <div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div>
-      <div class="lane-content">
-        <div class="node node-ops">
-          <div class="step-num">P-2</div>
-          <div class="step-title">請求内容の確認</div>
-          <div class="step-detail">数量×単価と請求額が一致するか確認</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops node-decision">
-          <div class="step-num">P-3</div>
-          <div class="step-title">支払承認</div>
-          <div class="step-detail">椛島 or ひっとが金額確認し承認</div>
-          <div><span class="assignee assignee-ops">椛島 / ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-num">P-4</div>
-          <div class="step-title">振込実行（前払い）</div>
-          <div class="step-detail">住信SBI→パブロブラック口座へ振込</div>
-          <div class="step-tool">🏦 住信SBI 📅 請求後速やかに</div>
-          <div><span class="assignee assignee-ops">椛島 / ひっと</span></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ④ 佐川急便 -->
-    <div class="phase-header" style="background:#0F766E">
-      <span class="phase-num">3</span> 佐川急便への配送費（法人契約・口座振替）
-    </div>
-    <div class="lane-row lane-ops">
-      <div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div>
-      <div class="lane-content">
-        <div class="node node-ops">
-          <div class="step-num">S-2</div>
-          <div class="step-title">月間出荷実績の蓄積</div>
-          <div class="step-detail">出荷依頼に基づく配送実績</div>
-          <div class="step-tool">📊 32_出荷</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="lane-row lane-pablo">
-      <div class="lane-label"><div><span class="icon">🚚</span>佐川急便</div></div>
-      <div class="lane-content">
-        <div class="node node-pablo">
-          <div class="step-num">S-3</div>
-          <div class="step-title">月次請求書発行</div>
-          <div class="step-detail">月末締め（仮）で運賃請求書を発行。Web発行は締日翌々日から</div>
-          <div class="step-tool"><span class="badge-tbd">締め日は契約時に確定</span></div>
-          <div><span class="assignee assignee-external">佐川急便</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="lane-row lane-ops">
-      <div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div>
-      <div class="lane-content">
-        <div class="node node-ops">
-          <div class="step-num">S-4</div>
-          <div class="step-title">請求内容の照合</div>
-          <div class="step-detail">出荷台帳の件数・送料と請求額を照合</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-num">S-5</div>
-          <div class="step-title">口座振替で自動引落</div>
-          <div class="step-detail">住信SBIから自動引落（開始まで1-2ヶ月は振込対応）</div>
-          <div class="step-tool">🏦 住信SBI <span class="badge-tbd">翌月末払い（仮）</span></div>
-          <div><span class="assignee assignee-ops">（自動）</span></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ⑤ Stripe -->
-    <div class="phase-header" style="background:#6366F1">
-      <span class="phase-num">4</span> Stripe決済手数料（自動控除）
-    </div>
-    <div class="lane-row lane-ops">
-      <div class="lane-label"><div><span class="icon">💳</span>Stripe<br>（自動）</div></div>
-      <div class="lane-content">
-        <div class="node node-ops" style="background:#EEF2FF;border-color:#A5B4FC">
-          <div class="step-num">ST-1</div>
-          <div class="step-title">決済時に手数料自動控除</div>
-          <div class="step-detail">カード決済の都度3.6%を自動控除。入金額＝決済額−手数料</div>
-          <div><span class="assignee assignee-external">Stripe（自動）</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-num">ST-2</div>
-          <div class="step-title">月次手数料の集計・記録</div>
-          <div class="step-detail">Stripe管理画面で月次合計を確認→経費管理表に記録</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ⑥ 報酬 -->
-    <div class="phase-header" style="background:#0891B2">
-      <span class="phase-num">5</span> メンバー報酬（本部固定＋成果連動）— 配分パターン①
-    </div>
-    <div class="lane-row lane-ops">
-      <div class="lane-label"><div><span class="icon">🖥️</span>pH株式会社<br>（運営）</div></div>
-      <div class="lane-content">
-        <div class="node node-ops">
-          <div class="step-num">R-1</div>
-          <div class="step-title">月間販売実績の集計</div>
-          <div class="step-detail">チャネル別・メンバー別に販売本数を集計</div>
-          <div class="step-tool">📊 30_受注台帳 / 60_月次サマリ</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-num">R-2</div>
-          <div class="step-title">粗利の4区分配分</div>
-          <div class="step-detail">パターン①で配分：<br>製造費用 / 内部留保 / 本部固定 / 個人報酬</div>
-          <div class="step-tool">📊 配分パターン表</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops node-decision">
-          <div class="step-num">R-3</div>
-          <div class="step-title">本部固定の配分</div>
-          <div class="step-detail">運営メンバー：月額3万円<br>残額（上振れ分）→営業5名で均等割り</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-num">R-4</div>
-          <div class="step-title">個人報酬の算出</div>
-          <div class="step-detail">販売本数×チャネル別単価で各メンバーの報酬を計算</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="lane-row lane-ops">
-      <div class="lane-label"><div><span class="icon">🔐</span>管理者<br>（椛島/ひっと）</div></div>
-      <div class="lane-content">
-        <div class="node node-ops">
-          <div class="step-num">R-5</div>
-          <div class="step-title">報酬明細の作成</div>
-          <div class="step-detail">各メンバーの報酬確定、明細を作成</div>
-          <div><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops node-decision">
-          <div class="step-num">R-6</div>
-          <div class="step-title">報酬額の承認</div>
-          <div class="step-detail">椛島が計算結果を確認し承認</div>
-          <div><span class="assignee assignee-ops">椛島</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-num">R-7</div>
-          <div class="step-title">振込実行</div>
-          <div class="step-detail">住信SBI→各メンバー口座へ振込</div>
-          <div class="step-tool">🏦 住信SBI 📅 翌月15日（仮）</div>
-          <div><span class="assignee assignee-ops">椛島 / ひっと</span></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ⑦ 資金移動 -->
-    <div class="phase-header" style="background:#0D9488">
-      <span class="phase-num">6</span> 資金移動（過剰残高→資金プール口座）
-    </div>
-    <div class="lane-row lane-ops">
-      <div class="lane-label"><div><span class="icon">🔐</span>管理者<br>（椛島/ひっと）</div></div>
-      <div class="lane-content">
-        <div class="node node-ops">
-          <div class="step-num">F-1</div>
-          <div class="step-title">月次残高確認</div>
-          <div class="step-detail">住信SBI残高 vs 翌月支払予定＋安全余裕10万円</div>
-          <div><span class="assignee assignee-ops">椛島 / ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops node-decision">
-          <div class="step-num">F-2</div>
-          <div class="step-title">移動要否の判定</div>
-          <div class="step-detail">残高 &gt; 翌月支払+50万円？<br>→ 超過分を移動</div>
-          <div><span class="assignee assignee-ops">椛島 / ひっと</span></div>
-        </div>
-        <div class="arrow">→</div>
-        <div class="node node-ops">
-          <div class="step-num">F-3</div>
-          <div class="step-title">資金移動の実行</div>
-          <div class="step-detail">住信SBI→資金プール口座へ振替</div>
-          <div class="step-tool">🏦 住信SBI→別口座 📅 月初（仮）</div>
-          <div><span class="assignee assignee-ops">椛島 / ひっと</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 月次支払カレンダー -->
-  <div style="margin-top:20px;padding:20px;background:white;border-radius:12px;border:1px solid #E2E8F0">
-    <h3 style="font-size:14px;font-weight:700;margin-bottom:12px">📅 月次支払カレンダー（仮）</h3>
-    <table style="width:100%;border-collapse:collapse;font-size:11px">
-      <tr style="background:#1E1B4B;color:white">
-        <th style="padding:8px;text-align:left;border:1px solid #CBD5E1">タイミング</th>
-        <th style="padding:8px;text-align:left;border:1px solid #CBD5E1">支払い内容</th>
-        <th style="padding:8px;text-align:left;border:1px solid #CBD5E1">支払先</th>
-        <th style="padding:8px;text-align:left;border:1px solid #CBD5E1">方法</th>
-      </tr>
-      <tr style="background:#FDF2F8"><td style="padding:6px;border:1px solid #E2E8F0"><strong>都度</strong></td><td style="padding:6px;border:1px solid #E2E8F0">製造費（前払い）</td><td style="padding:6px;border:1px solid #E2E8F0">パブロブラック</td><td style="padding:6px;border:1px solid #E2E8F0">銀行振込</td></tr>
-      <tr style="background:#F0FDF4"><td style="padding:6px;border:1px solid #E2E8F0"><strong>都度</strong></td><td style="padding:6px;border:1px solid #E2E8F0">通常経費（法人カード）</td><td style="padding:6px;border:1px solid #E2E8F0">各取引先</td><td style="padding:6px;border:1px solid #E2E8F0">デビットカード即時引落</td></tr>
-      <tr style="background:#EEF2FF"><td style="padding:6px;border:1px solid #E2E8F0"><strong>都度</strong></td><td style="padding:6px;border:1px solid #E2E8F0">Stripe手数料</td><td style="padding:6px;border:1px solid #E2E8F0">Stripe</td><td style="padding:6px;border:1px solid #E2E8F0">売上から自動控除</td></tr>
-      <tr style="background:#FFF7ED"><td style="padding:6px;border:1px solid #E2E8F0"><strong>月末</strong></td><td style="padding:6px;border:1px solid #E2E8F0">経費・報酬の締め</td><td style="padding:6px;border:1px solid #E2E8F0">—</td><td style="padding:6px;border:1px solid #E2E8F0">—</td></tr>
-      <tr style="background:#F0F9FF"><td style="padding:6px;border:1px solid #E2E8F0"><strong>翌月5日</strong></td><td style="padding:6px;border:1px solid #E2E8F0">報酬計算完了・承認</td><td style="padding:6px;border:1px solid #E2E8F0">—</td><td style="padding:6px;border:1px solid #E2E8F0">—</td></tr>
-      <tr style="background:#FFF7ED"><td style="padding:6px;border:1px solid #E2E8F0" colspan="4"><em>→ 翌月15日に報酬と合算して一括支払い</em></td></tr>
-      <tr style="background:#F0F9FF"><td style="padding:6px;border:1px solid #E2E8F0"><strong>翌月15日</strong></td><td style="padding:6px;border:1px solid #E2E8F0">立替経費＋報酬の一括支払い</td><td style="padding:6px;border:1px solid #E2E8F0">全メンバー</td><td style="padding:6px;border:1px solid #E2E8F0">銀行振込</td></tr>
-      <tr style="background:#FEF3C7"><td style="padding:6px;border:1px solid #E2E8F0"><strong>翌月末</strong></td><td style="padding:6px;border:1px solid #E2E8F0">佐川急便 配送費</td><td style="padding:6px;border:1px solid #E2E8F0">佐川急便</td><td style="padding:6px;border:1px solid #E2E8F0">口座振替 <span class="badge-tbd">仮</span></td></tr>
-      <tr style="background:#F0FDF4"><td style="padding:6px;border:1px solid #E2E8F0"><strong>翌月初</strong></td><td style="padding:6px;border:1px solid #E2E8F0">資金移動（過剰残高→プール口座）</td><td style="padding:6px;border:1px solid #E2E8F0">資金プール口座</td><td style="padding:6px;border:1px solid #E2E8F0">口座間振替</td></tr>
-    </table>
-    <p style="font-size:10px;color:#64748B;margin-top:8px">※ <span class="badge-tbd">仮</span> の日程は確定次第更新。佐川急便の締め日・支払日は法人契約時に確認。</p>
-  </div>
-
-  <!-- 配分パターン① -->
-  <div style="margin-top:16px;padding:20px;background:white;border-radius:12px;border:1px solid #E2E8F0">
-    <h3 style="font-size:14px;font-weight:700;margin-bottom:12px">💰 配分パターン①（現行）— 内部留保180万円まで・融資あり</h3>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
-      <div>
-        <h4 style="font-size:12px;font-weight:600;margin-bottom:8px;color:#4338CA">ToB（卸・代理店）— 1本あたり粗利300円の内訳</h4>
-        <table style="width:100%;border-collapse:collapse;font-size:11px">
-          <tr style="background:#EEF2FF"><td style="padding:4px 8px;border:1px solid #E2E8F0">製造費用</td><td style="padding:4px 8px;border:1px solid #E2E8F0;text-align:right"><strong>100円</strong></td></tr>
-          <tr><td style="padding:4px 8px;border:1px solid #E2E8F0">内部留保</td><td style="padding:4px 8px;border:1px solid #E2E8F0;text-align:right"><strong>50円</strong></td></tr>
-          <tr style="background:#EEF2FF"><td style="padding:4px 8px;border:1px solid #E2E8F0">本部固定</td><td style="padding:4px 8px;border:1px solid #E2E8F0;text-align:right"><strong>50円</strong></td></tr>
-          <tr><td style="padding:4px 8px;border:1px solid #E2E8F0">運営個人報酬</td><td style="padding:4px 8px;border:1px solid #E2E8F0;text-align:right"><strong>100円</strong></td></tr>
-        </table>
-      </div>
-      <div>
-        <h4 style="font-size:12px;font-weight:600;margin-bottom:8px;color:#EA580C">ToC（直販）— 1本あたり粗利900円の内訳（基本形）</h4>
-        <table style="width:100%;border-collapse:collapse;font-size:11px">
-          <tr style="background:#FFF7ED"><td style="padding:4px 8px;border:1px solid #E2E8F0">製造費用</td><td style="padding:4px 8px;border:1px solid #E2E8F0;text-align:right"><strong>100〜450円</strong></td></tr>
-          <tr><td style="padding:4px 8px;border:1px solid #E2E8F0">内部留保</td><td style="padding:4px 8px;border:1px solid #E2E8F0;text-align:right"><strong>40〜150円</strong></td></tr>
-          <tr style="background:#FFF7ED"><td style="padding:4px 8px;border:1px solid #E2E8F0">本部固定</td><td style="padding:4px 8px;border:1px solid #E2E8F0;text-align:right"><strong>50〜200円</strong></td></tr>
-          <tr><td style="padding:4px 8px;border:1px solid #E2E8F0">運営個人報酬</td><td style="padding:4px 8px;border:1px solid #E2E8F0;text-align:right"><strong>0〜650円</strong></td></tr>
-        </table>
-      </div>
-    </div>
-    <div style="margin-top:12px;padding:10px 14px;background:#F0F9FF;border-radius:8px;font-size:11px;line-height:1.6">
-      <strong>本部固定の配分ルール：</strong>運営メンバーに月額3万円を先に確保。残額（上振れ分）を営業メンバー5名（矢野・いちご・椛島・なる・山片）で均等割り。<br>
-      <strong>パターン切替条件：</strong>内部留保累計が180万円に到達→パターン③（融資あり）or ④（融資なし）へ移行。本部固定月10万円/人超→パターン⑤⑥へ。
-    </div>
-  </div>
-
-  <!-- 口座情報 -->
-  <div style="margin-top:16px;padding:20px;background:white;border-radius:12px;border:1px solid #E2E8F0">
-    <h3 style="font-size:14px;font-weight:700;margin-bottom:12px">🏦 法人口座情報</h3>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px">
-      <div style="padding:12px 16px;background:#F8FAFC;border-radius:8px;border-left:3px solid #0891B2;font-size:12px;line-height:1.6">
-        <strong>入出金用口座（メイン）</strong><br>
-        住信SBIネット銀行（0038）<br>
-        用途：売上入金＋全支払い実行<br>
-        残高目安：翌月支払予定額＋50万円<br>
-        管理者：椛島 / ひっと（振込権限）
-      </div>
-      <div style="padding:12px 16px;background:#F8FAFC;border-radius:8px;border-left:3px solid #0D9488;font-size:12px;line-height:1.6">
-        <strong>資金プール口座</strong><br>
-        過剰残高の退避先<br>
-        用途：不正防止・誤支払リスク低減<br>
-        移動タイミング：月初に超過分を移動
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ===================== 月間カレンダー ===================== -->
 <div id="tab-calendar" class="swimlane-wrapper">
 
-  <!-- タイムライン図 -->
-  <div style="background:white;border-radius:12px;border:1px solid #E2E8F0;padding:24px;margin-bottom:20px">
-    <h3 style="font-size:16px;font-weight:700;margin-bottom:16px">📅 月間業務タイムライン</h3>
-    <div style="position:relative;display:flex;align-items:stretch;min-height:120px;gap:0;border-radius:8px;overflow:hidden;font-size:10px">
-      <!-- 毎日 -->
-      <div style="flex:5;background:linear-gradient(135deg,#DBEAFE,#BFDBFE);padding:10px 8px;border-right:2px solid white;text-align:center">
-        <div style="font-weight:700;font-size:12px;color:#1D4ED8;margin-bottom:6px">毎日</div>
-        <div style="background:white;border-radius:6px;padding:4px 6px;margin:3px 0;font-size:9px">📩 受注検知→台帳登録</div>
-        <div style="background:white;border-radius:6px;padding:4px 6px;margin:3px 0;font-size:9px">💳 請求書/Stripe発行</div>
-        <div style="background:white;border-radius:6px;padding:4px 6px;margin:3px 0;font-size:9px">💰 入金確認→出荷依頼</div>
-        <div style="background:white;border-radius:6px;padding:4px 6px;margin:3px 0;font-size:9px">📦 在庫確認（<700本で製造）</div>
-      </div>
-      <!-- 25〜末日 -->
-      <div style="flex:2;background:linear-gradient(135deg,#FECACA,#FCA5A5);padding:10px 8px;border-right:2px solid white;text-align:center">
-        <div style="font-weight:700;font-size:12px;color:#DC2626;margin-bottom:6px">25日〜末日</div>
-        <div style="background:white;border-radius:6px;padding:4px 6px;margin:3px 0;font-size:9px">✅ 経費承認（締め）</div>
-        <div style="background:white;border-radius:6px;padding:4px 6px;margin:3px 0;font-size:9px">📊 報酬計算（配分①）</div>
-        <div style="background:white;border-radius:6px;padding:4px 6px;margin:3px 0;font-size:9px">📊 Stripe手数料集計</div>
-        <div style="background:white;border-radius:6px;padding:4px 6px;margin:3px 0;font-size:9px">🚚 佐川請求書照合</div>
-      </div>
-      <!-- 翌1〜5日 -->
-      <div style="flex:2;background:linear-gradient(135deg,#D1FAE5,#A7F3D0);padding:10px 8px;border-right:2px solid white;text-align:center">
-        <div style="font-weight:700;font-size:12px;color:#059669;margin-bottom:6px">翌月1〜5日</div>
-        <div style="background:white;border-radius:6px;padding:4px 6px;margin:3px 0;font-size:9px">📋 月次支払一覧作成</div>
-        <div style="background:white;border-radius:6px;padding:4px 6px;margin:3px 0;font-size:9px">🔍 口座明細照合</div>
-        <div style="background:white;border-radius:6px;padding:4px 6px;margin:3px 0;font-size:9px">✅ 報酬額の最終承認</div>
-        <div style="background:white;border-radius:6px;padding:4px 6px;margin:3px 0;font-size:9px">🏦 資金移動（→プール口座）</div>
-        <div style="background:white;border-radius:6px;padding:4px 6px;margin:3px 0;font-size:9px">📊 月次サマリ報告</div>
-      </div>
-      <!-- 15日 -->
-      <div style="flex:2;background:linear-gradient(135deg,#F3E8FF,#E9D5FF);padding:10px 8px;border-right:2px solid white;text-align:center">
-        <div style="font-weight:700;font-size:12px;color:#9333EA;margin-bottom:6px">15日</div>
-        <div style="background:white;border-radius:6px;padding:4px 6px;margin:3px 0;font-size:9px">💸 立替経費＋報酬の一括振込</div>
-      </div>
-      <!-- 末日 -->
-      <div style="flex:1;background:linear-gradient(135deg,#FEE2E2,#FECACA);padding:10px 8px;text-align:center">
-        <div style="font-weight:700;font-size:12px;color:#DC2626;margin-bottom:6px">末日</div>
-        <div style="background:white;border-radius:6px;padding:4px 6px;margin:3px 0;font-size:9px">🚚 佐川 口座振替</div>
-      </div>
+<!-- タイムライン図 -->
+<div style="background:white;border-radius:12px;border:1px solid #E2E8F0;padding:24px;margin-bottom:20px">
+  <h3 style="font-size:16px;font-weight:700;margin-bottom:16px">📅 月間業務タイムライン</h3>
+  <div style="position:relative;display:flex;align-items:stretch;min-height:120px;gap:0;border-radius:8px;overflow:hidden;font-size:10px">
+    <div style="flex:5;background:linear-gradient(135deg,#DBEAFE,#BFDBFE);padding:10px 8px;border-right:2px solid white;text-align:center">
+      <div style="font-weight:700;font-size:12px;color:#1D4ED8;margin-bottom:6px">毎日</div>
+      <div style="background:white;border-radius:6px;padding:4px 6px;margin:3px 0;font-size:9px">📩 受注検知→⚡自動台帳登録</div>
+      <div style="background:white;border-radius:6px;padding:4px 6px;margin:3px 0;font-size:9px">💳 請求書/Stripe発行</div>
+      <div style="background:white;border-radius:6px;padding:4px 6px;margin:3px 0;font-size:9px">💰 入金確認→出荷依頼</div>
+      <div style="background:white;border-radius:6px;padding:4px 6px;margin:3px 0;font-size:9px">📦 在庫確認（&lt;700本で製造）</div>
     </div>
-    <div style="display:flex;gap:8px;margin-top:10px;font-size:10px;color:#64748B;flex-wrap:wrap">
-      <span>👤 担当者色：</span>
-      <span><span class="assignee assignee-ops" style="margin:0;font-size:9px">山片→ひっと</span> 日次・月次業務</span>
-      <span><span class="assignee assignee-ops" style="margin:0;font-size:9px">椛島/ひっと</span> 承認・振込</span>
-      <span><span class="assignee assignee-sales" style="margin:0;font-size:9px">営業全員</span> 営業活動</span>
+    <div style="flex:2;background:linear-gradient(135deg,#FECACA,#FCA5A5);padding:10px 8px;border-right:2px solid white;text-align:center">
+      <div style="font-weight:700;font-size:12px;color:#DC2626;margin-bottom:6px">25日〜末日</div>
+      <div style="background:white;border-radius:6px;padding:4px 6px;margin:3px 0;font-size:9px">✅ 経費承認（締め）</div>
+      <div style="background:white;border-radius:6px;padding:4px 6px;margin:3px 0;font-size:9px">📊 ⚡自動報酬集計</div>
+      <div style="background:white;border-radius:6px;padding:4px 6px;margin:3px 0;font-size:9px">📊 Stripe手数料集計</div>
+      <div style="background:white;border-radius:6px;padding:4px 6px;margin:3px 0;font-size:9px">🚚 佐川請求書照合</div>
     </div>
-  </div>
-
-  <!-- 詳細カレンダーテーブル -->
-  <div style="background:white;border-radius:12px;border:1px solid #E2E8F0;padding:24px;overflow-x:auto">
-    <h3 style="font-size:16px;font-weight:700;margin-bottom:16px">📋 月間業務カレンダー詳細</h3>
-    <table style="width:100%;border-collapse:collapse;font-size:11px;min-width:1100px">
-      <thead>
-        <tr style="background:#1E1B4B;color:white">
-          <th style="padding:8px;text-align:left;border:1px solid #334155;width:90px">タイミング</th>
-          <th style="padding:8px;text-align:left;border:1px solid #334155;width:80px">日付目安</th>
-          <th style="padding:8px;text-align:left;border:1px solid #334155;width:90px">業務区分</th>
-          <th style="padding:8px;text-align:left;border:1px solid #334155;width:110px">担当者</th>
-          <th style="padding:8px;text-align:left;border:1px solid #334155;width:160px">タスク名</th>
-          <th style="padding:8px;text-align:left;border:1px solid #334155">タスク内容</th>
-          <th style="padding:8px;text-align:left;border:1px solid #334155;width:200px">使用ツール／ファイル</th>
-        </tr>
-      </thead>
-      <tbody>
-        <!-- 毎日 -->
-        <tr style="background:#2563EB;color:white"><td colspan="7" style="padding:6px 10px;font-weight:700;border:1px solid #1D4ED8">■ 毎日（日次業務）</td></tr>
-        <tr style="background:#DBEAFE"><td style="padding:5px 8px;border:1px solid #E2E8F0">毎日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">毎日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">受注管理</td><td style="padding:5px 8px;border:1px solid #E2E8F0"><span class="assignee assignee-ops" style="margin:0">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover" style="margin:0">ひっと</span></td><td style="padding:5px 8px;border:1px solid #E2E8F0">新規受注の検知・処理</td><td style="padding:5px 8px;border:1px solid #E2E8F0">通知メール確認→変換シートで特定→必須項目チェック→台帳登録→送料・合計確定</td><td style="padding:5px 8px;border:1px solid #E2E8F0">通知メール / 21〜24_変換 / 30_受注台帳 / M2_送料</td></tr>
-        <tr style="background:#EFF6FF"><td style="padding:5px 8px;border:1px solid #E2E8F0">毎日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">毎日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">請求管理</td><td style="padding:5px 8px;border:1px solid #E2E8F0"><span class="assignee assignee-ops" style="margin:0">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover" style="margin:0">ひっと</span></td><td style="padding:5px 8px;border:1px solid #E2E8F0">請求書/Stripeリンク発行→送付</td><td style="padding:5px 8px;border:1px solid #E2E8F0">支払方法判定→PDF or Stripeリンク→メール送付→「送付済」</td><td style="padding:5px 8px;border:1px solid #E2E8F0">33_請求管理表 / Drive / Stripe / M5</td></tr>
-        <tr style="background:#DBEAFE"><td style="padding:5px 8px;border:1px solid #E2E8F0">毎日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">毎日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">入金管理</td><td style="padding:5px 8px;border:1px solid #E2E8F0"><span class="assignee assignee-ops" style="margin:0">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover" style="margin:0">ひっと</span></td><td style="padding:5px 8px;border:1px solid #E2E8F0">入金確認・登録</td><td style="padding:5px 8px;border:1px solid #E2E8F0">銀行/Stripeで入金確認→請求ID特定→入金台帳登録→「入金済」</td><td style="padding:5px 8px;border:1px solid #E2E8F0">住信SBI / Stripe / 31_入金 / 33_請求管理表</td></tr>
-        <tr style="background:#EFF6FF"><td style="padding:5px 8px;border:1px solid #E2E8F0">毎日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">毎日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">出荷管理</td><td style="padding:5px 8px;border:1px solid #E2E8F0"><span class="assignee assignee-ops" style="margin:0">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover" style="margin:0">ひっと</span></td><td style="padding:5px 8px;border:1px solid #E2E8F0">出荷対象確定→依頼書送付</td><td style="padding:5px 8px;border:1px solid #E2E8F0">入金済→出荷台帳登録→依頼書生成→パブロブラック/佐川へ送付</td><td style="padding:5px 8px;border:1px solid #E2E8F0">32_出荷 / 出荷依頼書テンプレ / メール</td></tr>
-        <tr style="background:#DBEAFE"><td style="padding:5px 8px;border:1px solid #E2E8F0">毎日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">毎日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">在庫管理</td><td style="padding:5px 8px;border:1px solid #E2E8F0"><span class="assignee assignee-ops" style="margin:0">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover" style="margin:0">ひっと</span></td><td style="padding:5px 8px;border:1px solid #E2E8F0">在庫確認＋製造判断</td><td style="padding:5px 8px;border:1px solid #E2E8F0">理論在庫チェック。出荷可能&lt;700本なら1,400本（100箱）の製造依頼起票</td><td style="padding:5px 8px;border:1px solid #E2E8F0">41_日別在庫推移 / 50_製造依頼管理表</td></tr>
-
-        <!-- 月末 -->
-        <tr style="background:#DC2626;color:white"><td colspan="7" style="padding:6px 10px;font-weight:700;border:1px solid #B91C1C">■ 月末（25日〜末日）— 締め・集計</td></tr>
-        <tr style="background:#FEE2E2"><td style="padding:5px 8px;border:1px solid #E2E8F0">月末</td><td style="padding:5px 8px;border:1px solid #E2E8F0">25〜末日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">経費精算</td><td style="padding:5px 8px;border:1px solid #E2E8F0"><span class="assignee assignee-ops" style="margin:0">椛島/ひっと</span></td><td style="padding:5px 8px;border:1px solid #E2E8F0">立替経費の承認</td><td style="padding:5px 8px;border:1px solid #E2E8F0">当月の立替経費を一括確認→「支払予定」に更新</td><td style="padding:5px 8px;border:1px solid #E2E8F0">買掛金・経費管理表</td></tr>
-        <tr style="background:#FECACA"><td style="padding:5px 8px;border:1px solid #E2E8F0">月末</td><td style="padding:5px 8px;border:1px solid #E2E8F0">25〜末日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">報酬計算</td><td style="padding:5px 8px;border:1px solid #E2E8F0"><span class="assignee assignee-ops" style="margin:0">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover" style="margin:0">ひっと</span></td><td style="padding:5px 8px;border:1px solid #E2E8F0">販売実績集計→配分計算→報酬明細作成</td><td style="padding:5px 8px;border:1px solid #E2E8F0">チャネル別・メンバー別販売本数集計→パターン①で4区分配分→本部固定3万円+残額均等割り→個人報酬算出</td><td style="padding:5px 8px;border:1px solid #E2E8F0">30_受注台帳 / 60_月次サマリ / 配分パターン表</td></tr>
-        <tr style="background:#FEE2E2"><td style="padding:5px 8px;border:1px solid #E2E8F0">月末</td><td style="padding:5px 8px;border:1px solid #E2E8F0">末日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">Stripe/配送</td><td style="padding:5px 8px;border:1px solid #E2E8F0"><span class="assignee assignee-ops" style="margin:0">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover" style="margin:0">ひっと</span></td><td style="padding:5px 8px;border:1px solid #E2E8F0">Stripe手数料集計＋佐川請求書照合</td><td style="padding:5px 8px;border:1px solid #E2E8F0">Stripe月次手数料の集計記録。佐川月次請求書と出荷台帳の照合</td><td style="padding:5px 8px;border:1px solid #E2E8F0">Stripe管理画面 / 32_出荷 / 佐川Web</td></tr>
-
-        <!-- 翌月初 -->
-        <tr style="background:#059669;color:white"><td colspan="7" style="padding:6px 10px;font-weight:700;border:1px solid #047857">■ 翌月初（1〜5日）— 月次管理・承認・資金移動</td></tr>
-        <tr style="background:#D1FAE5"><td style="padding:5px 8px;border:1px solid #E2E8F0">翌月初</td><td style="padding:5px 8px;border:1px solid #E2E8F0">1〜5日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">月次管理</td><td style="padding:5px 8px;border:1px solid #E2E8F0"><span class="assignee assignee-ops" style="margin:0">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover" style="margin:0">ひっと</span></td><td style="padding:5px 8px;border:1px solid #E2E8F0">月次支払一覧＋口座照合＋内部留保確認</td><td style="padding:5px 8px;border:1px solid #E2E8F0">全支払い集計→口座明細との突合→内部留保累計180万円チェック→月次サマリ報告</td><td style="padding:5px 8px;border:1px solid #E2E8F0">買掛金・経費管理表 / 住信SBI / 資金繰り表 / 60_月次サマリ</td></tr>
-        <tr style="background:#ECFDF5"><td style="padding:5px 8px;border:1px solid #E2E8F0">翌月初</td><td style="padding:5px 8px;border:1px solid #E2E8F0">5日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">報酬承認</td><td style="padding:5px 8px;border:1px solid #E2E8F0"><span class="assignee assignee-ops" style="margin:0">椛島</span></td><td style="padding:5px 8px;border:1px solid #E2E8F0">報酬額の最終承認</td><td style="padding:5px 8px;border:1px solid #E2E8F0">計算結果を確認し支払い承認</td><td style="padding:5px 8px;border:1px solid #E2E8F0">報酬明細</td></tr>
-        <tr style="background:#D1FAE5"><td style="padding:5px 8px;border:1px solid #E2E8F0">翌月初</td><td style="padding:5px 8px;border:1px solid #E2E8F0">1〜5日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">資金移動</td><td style="padding:5px 8px;border:1px solid #E2E8F0"><span class="assignee assignee-ops" style="margin:0">椛島/ひっと</span></td><td style="padding:5px 8px;border:1px solid #E2E8F0">過剰残高→プール口座へ移動</td><td style="padding:5px 8px;border:1px solid #E2E8F0">残高&gt;翌月支払+50万円なら超過分を移動</td><td style="padding:5px 8px;border:1px solid #E2E8F0">住信SBI→資金プール口座 / 資金繰り表</td></tr>
-
-        <!-- 翌月15日 -->
-        <tr style="background:#9333EA;color:white"><td colspan="7" style="padding:6px 10px;font-weight:700;border:1px solid #7E22CE">■ 翌月15日 — 立替経費＋報酬の一括支払い</td></tr>
-        <tr style="background:#F3E8FF"><td style="padding:5px 8px;border:1px solid #E2E8F0">翌月15日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">15日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">一括支払</td><td style="padding:5px 8px;border:1px solid #E2E8F0"><span class="assignee assignee-ops" style="margin:0">椛島/ひっと</span></td><td style="padding:5px 8px;border:1px solid #E2E8F0">立替経費＋報酬の一括振込</td><td style="padding:5px 8px;border:1px solid #E2E8F0">住信SBI→各メンバー口座へ一括振込。立替経費精算＋報酬（運営3万+個人報酬/営業均等割り+個人報酬）を合算</td><td style="padding:5px 8px;border:1px solid #E2E8F0">住信SBI / 買掛金・経費管理表</td></tr>
-
-        <!-- 翌月末 -->
-        <tr style="background:#DC2626;color:white"><td colspan="7" style="padding:6px 10px;font-weight:700;border:1px solid #B91C1C">■ 翌月末 — 配送費の引落</td></tr>
-        <tr style="background:#FEE2E2"><td style="padding:5px 8px;border:1px solid #E2E8F0">翌月末</td><td style="padding:5px 8px;border:1px solid #E2E8F0">末日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">配送費</td><td style="padding:5px 8px;border:1px solid #E2E8F0"><span class="assignee assignee-external" style="margin:0">自動引落</span></td><td style="padding:5px 8px;border:1px solid #E2E8F0">佐川急便 口座振替 <span class="badge-tbd">仮</span></td><td style="padding:5px 8px;border:1px solid #E2E8F0">住信SBIから自動引落→引落額確認→管理表記録</td><td style="padding:5px 8px;border:1px solid #E2E8F0">住信SBI / 買掛金・経費管理表</td></tr>
-      </tbody>
-    </table>
-    <p style="font-size:10px;color:#64748B;margin-top:8px">※ 「都度」業務（営業活動、製造費支払い、経費発生、マスタ更新等）は不定期のため上表には含まず。詳細はExcelの「月間業務カレンダー」シートを参照。</p>
+    <div style="flex:2;background:linear-gradient(135deg,#D1FAE5,#A7F3D0);padding:10px 8px;border-right:2px solid white;text-align:center">
+      <div style="font-weight:700;font-size:12px;color:#059669;margin-bottom:6px">翌月1〜5日</div>
+      <div style="background:white;border-radius:6px;padding:4px 6px;margin:3px 0;font-size:9px">📋 月次支払一覧作成</div>
+      <div style="background:white;border-radius:6px;padding:4px 6px;margin:3px 0;font-size:9px">🔍 口座明細照合</div>
+      <div style="background:white;border-radius:6px;padding:4px 6px;margin:3px 0;font-size:9px">✅ 報酬額の最終承認</div>
+      <div style="background:white;border-radius:6px;padding:4px 6px;margin:3px 0;font-size:9px">🏦 資金移動（→プール口座）</div>
+      <div style="background:white;border-radius:6px;padding:4px 6px;margin:3px 0;font-size:9px">📊 月次サマリ報告</div>
+    </div>
+    <div style="flex:2;background:linear-gradient(135deg,#F3E8FF,#E9D5FF);padding:10px 8px;border-right:2px solid white;text-align:center">
+      <div style="font-weight:700;font-size:12px;color:#9333EA;margin-bottom:6px">15日</div>
+      <div style="background:white;border-radius:6px;padding:4px 6px;margin:3px 0;font-size:9px">💸 立替経費＋報酬の一括振込</div>
+    </div>
+    <div style="flex:1;background:linear-gradient(135deg,#FEE2E2,#FECACA);padding:10px 8px;text-align:center">
+      <div style="font-weight:700;font-size:12px;color:#DC2626;margin-bottom:6px">末日</div>
+      <div style="background:white;border-radius:6px;padding:4px 6px;margin:3px 0;font-size:9px">🚚 佐川 口座振替 <span class="badge-future">将来</span></div>
+    </div>
   </div>
 </div>
 
-<!-- ===================== イレギュラー ===================== -->
+<!-- 詳細カレンダーテーブル -->
+<div style="background:white;border-radius:12px;border:1px solid #E2E8F0;padding:24px;overflow-x:auto">
+  <h3 style="font-size:16px;font-weight:700;margin-bottom:16px">📋 月間業務カレンダー詳細</h3>
+  <table style="width:100%;border-collapse:collapse;font-size:11px;min-width:1100px">
+    <thead>
+      <tr style="background:#1E1B4B;color:white">
+        <th style="padding:8px;text-align:left;border:1px solid #334155;width:80px">タイミング</th>
+        <th style="padding:8px;text-align:left;border:1px solid #334155;width:70px">日付目安</th>
+        <th style="padding:8px;text-align:left;border:1px solid #334155;width:80px">業務区分</th>
+        <th style="padding:8px;text-align:left;border:1px solid #334155;width:100px">トリガー</th>
+        <th style="padding:8px;text-align:left;border:1px solid #334155;width:100px">担当者</th>
+        <th style="padding:8px;text-align:left;border:1px solid #334155;width:180px">タスク名</th>
+        <th style="padding:8px;text-align:left;border:1px solid #334155">タスク内容</th>
+        <th style="padding:8px;text-align:left;border:1px solid #334155;width:200px">使用ツール／ファイル</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="background:#2563EB;color:white"><td colspan="8" style="padding:6px 10px;font-weight:700;border:1px solid #1D4ED8">■ 毎日（日次業務）</td></tr>
+      <tr style="background:#DBEAFE"><td style="padding:5px 8px;border:1px solid #E2E8F0">毎日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">毎日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">受注管理</td><td style="padding:5px 8px;border:1px solid #E2E8F0">フォーム通知メール</td><td style="padding:5px 8px;border:1px solid #E2E8F0"><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></td><td style="padding:5px 8px;border:1px solid #E2E8F0">新規受注の検知・処理 <span class="badge-auto" style="font-size:8px">⚡自動</span></td><td style="padding:5px 8px;border:1px solid #E2E8F0">⚡台帳・M1に自動登録→内容を目視確認→送料・合計金額を確定</td><td style="padding:5px 8px;border:1px solid #E2E8F0">通知メール / 30_受注台帳 / M1 / M2_送料</td></tr>
+      <tr style="background:#EFF6FF"><td style="padding:5px 8px;border:1px solid #E2E8F0">毎日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">毎日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">請求管理</td><td style="padding:5px 8px;border:1px solid #E2E8F0">受注台帳に新規レコード</td><td style="padding:5px 8px;border:1px solid #E2E8F0"><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></td><td style="padding:5px 8px;border:1px solid #E2E8F0">請求書/Stripeリンク発行→送付</td><td style="padding:5px 8px;border:1px solid #E2E8F0">支払方法判定→PDF or Stripeリンク→メール送付→「送付済」</td><td style="padding:5px 8px;border:1px solid #E2E8F0">33_請求管理表 / Drive / Stripe / M5</td></tr>
+      <tr style="background:#DBEAFE"><td style="padding:5px 8px;border:1px solid #E2E8F0">毎日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">毎日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">入金管理</td><td style="padding:5px 8px;border:1px solid #E2E8F0">銀行入金 / Stripe通知</td><td style="padding:5px 8px;border:1px solid #E2E8F0"><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></td><td style="padding:5px 8px;border:1px solid #E2E8F0">入金確認・登録</td><td style="padding:5px 8px;border:1px solid #E2E8F0">銀行/Stripeで入金確認→請求ID特定→入金台帳登録→「入金済」</td><td style="padding:5px 8px;border:1px solid #E2E8F0">住信SBI / Stripe / 31_入金 / 33_請求管理表</td></tr>
+      <tr style="background:#EFF6FF"><td style="padding:5px 8px;border:1px solid #E2E8F0">毎日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">毎日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">出荷管理</td><td style="padding:5px 8px;border:1px solid #E2E8F0">入金ステータス＝入金済</td><td style="padding:5px 8px;border:1px solid #E2E8F0"><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></td><td style="padding:5px 8px;border:1px solid #E2E8F0">出荷対象確定→依頼書送付 <span class="badge-auto" style="font-size:8px">⚡一部自動</span></td><td style="padding:5px 8px;border:1px solid #E2E8F0">⚡出荷対象自動抽出（35_出荷対象一覧）→出荷台帳登録→依頼書生成→パブロブラックへメール送付</td><td style="padding:5px 8px;border:1px solid #E2E8F0">35_出荷対象一覧 / 32_出荷 / 32_出荷依頼表 / メール</td></tr>
+      <tr style="background:#DBEAFE"><td style="padding:5px 8px;border:1px solid #E2E8F0">毎日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">毎日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">在庫管理</td><td style="padding:5px 8px;border:1px solid #E2E8F0">出荷可能在庫 &lt; 700本</td><td style="padding:5px 8px;border:1px solid #E2E8F0"><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></td><td style="padding:5px 8px;border:1px solid #E2E8F0">在庫確認＋製造判断</td><td style="padding:5px 8px;border:1px solid #E2E8F0">理論在庫チェック。出荷可能&lt;700本なら1,400本（100箱）の製造依頼起票</td><td style="padding:5px 8px;border:1px solid #E2E8F0">41_日別在庫推移 / 50_製造依頼管理表</td></tr>
+
+      <tr style="background:#DC2626;color:white"><td colspan="8" style="padding:6px 10px;font-weight:700;border:1px solid #B91C1C">■ 月末（25日〜末日）— 締め・集計</td></tr>
+      <tr style="background:#FEE2E2"><td style="padding:5px 8px;border:1px solid #E2E8F0">月末</td><td style="padding:5px 8px;border:1px solid #E2E8F0">25〜末日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">経費精算</td><td style="padding:5px 8px;border:1px solid #E2E8F0">月末締め日到来</td><td style="padding:5px 8px;border:1px solid #E2E8F0"><span class="assignee assignee-ops" style="margin:0">椛島/ひっと</span></td><td style="padding:5px 8px;border:1px solid #E2E8F0">立替経費の承認</td><td style="padding:5px 8px;border:1px solid #E2E8F0">当月の立替経費を一括確認→領収書チェック→「支払予定」に更新</td><td style="padding:5px 8px;border:1px solid #E2E8F0">買掛金・経費管理表</td></tr>
+      <tr style="background:#FECACA"><td style="padding:5px 8px;border:1px solid #E2E8F0">月末</td><td style="padding:5px 8px;border:1px solid #E2E8F0">25〜末日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">報酬計算</td><td style="padding:5px 8px;border:1px solid #E2E8F0">月末締め日到来</td><td style="padding:5px 8px;border:1px solid #E2E8F0"><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></td><td style="padding:5px 8px;border:1px solid #E2E8F0">販売実績集計→報酬明細作成 <span class="badge-auto" style="font-size:8px">⚡自動</span></td><td style="padding:5px 8px;border:1px solid #E2E8F0">⚡チャネル別・メンバー別販売本数を自動集計→パターン①で4区分配分→本部固定3万円＋残額均等割り→61_メンバー別報酬に出力</td><td style="padding:5px 8px;border:1px solid #E2E8F0">30_受注台帳 / M1 / M6_配分パターン / 61_メンバー別報酬</td></tr>
+      <tr style="background:#FEE2E2"><td style="padding:5px 8px;border:1px solid #E2E8F0">月末</td><td style="padding:5px 8px;border:1px solid #E2E8F0">末日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">Stripe/配送</td><td style="padding:5px 8px;border:1px solid #E2E8F0">月末締め日到来</td><td style="padding:5px 8px;border:1px solid #E2E8F0"><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></td><td style="padding:5px 8px;border:1px solid #E2E8F0">Stripe手数料集計＋佐川請求書照合</td><td style="padding:5px 8px;border:1px solid #E2E8F0">Stripe月次手数料の集計記録。佐川月次請求書と出荷台帳の照合</td><td style="padding:5px 8px;border:1px solid #E2E8F0">Stripe管理画面 / 32_出荷 / 佐川Web</td></tr>
+
+      <tr style="background:#059669;color:white"><td colspan="8" style="padding:6px 10px;font-weight:700;border:1px solid #047857">■ 翌月初（1〜5日）— 月次管理・承認・資金移動</td></tr>
+      <tr style="background:#D1FAE5"><td style="padding:5px 8px;border:1px solid #E2E8F0">翌月初</td><td style="padding:5px 8px;border:1px solid #E2E8F0">1〜5日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">月次管理</td><td style="padding:5px 8px;border:1px solid #E2E8F0">月替わり</td><td style="padding:5px 8px;border:1px solid #E2E8F0"><span class="assignee assignee-ops">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover">ひっと</span></td><td style="padding:5px 8px;border:1px solid #E2E8F0">月次支払一覧＋口座照合＋内部留保確認</td><td style="padding:5px 8px;border:1px solid #E2E8F0">全支払い集計→口座明細との突合→内部留保累計180万円チェック→月次サマリ報告</td><td style="padding:5px 8px;border:1px solid #E2E8F0">買掛金・経費管理表 / 住信SBI / 資金繰り表 / 60_月次サマリ</td></tr>
+      <tr style="background:#ECFDF5"><td style="padding:5px 8px;border:1px solid #E2E8F0">翌月初</td><td style="padding:5px 8px;border:1px solid #E2E8F0">5日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">報酬承認</td><td style="padding:5px 8px;border:1px solid #E2E8F0">報酬集計完了</td><td style="padding:5px 8px;border:1px solid #E2E8F0"><span class="assignee assignee-ops" style="margin:0">椛島</span></td><td style="padding:5px 8px;border:1px solid #E2E8F0">報酬額の最終承認</td><td style="padding:5px 8px;border:1px solid #E2E8F0">61_メンバー別報酬の自動集計結果を確認し支払い承認</td><td style="padding:5px 8px;border:1px solid #E2E8F0">61_メンバー別報酬</td></tr>
+      <tr style="background:#D1FAE5"><td style="padding:5px 8px;border:1px solid #E2E8F0">翌月初</td><td style="padding:5px 8px;border:1px solid #E2E8F0">1〜5日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">資金移動</td><td style="padding:5px 8px;border:1px solid #E2E8F0">残高 &gt; 翌月支払+50万</td><td style="padding:5px 8px;border:1px solid #E2E8F0"><span class="assignee assignee-ops" style="margin:0">椛島/ひっと</span></td><td style="padding:5px 8px;border:1px solid #E2E8F0">過剰残高→プール口座へ移動</td><td style="padding:5px 8px;border:1px solid #E2E8F0">残高&gt;翌月支払+50万円なら超過分を移動</td><td style="padding:5px 8px;border:1px solid #E2E8F0">住信SBI→資金プール口座 / 資金繰り表</td></tr>
+
+      <tr style="background:#9333EA;color:white"><td colspan="8" style="padding:6px 10px;font-weight:700;border:1px solid #7E22CE">■ 翌月15日 — 立替経費＋報酬の一括支払い</td></tr>
+      <tr style="background:#F3E8FF"><td style="padding:5px 8px;border:1px solid #E2E8F0">翌月15日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">15日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">一括支払</td><td style="padding:5px 8px;border:1px solid #E2E8F0">承認完了（5日）</td><td style="padding:5px 8px;border:1px solid #E2E8F0"><span class="assignee assignee-ops" style="margin:0">椛島/ひっと</span></td><td style="padding:5px 8px;border:1px solid #E2E8F0">立替経費＋報酬の一括振込</td><td style="padding:5px 8px;border:1px solid #E2E8F0">住信SBI→各メンバー口座へ一括振込（立替経費＋報酬合算）</td><td style="padding:5px 8px;border:1px solid #E2E8F0">住信SBI / 買掛金・経費管理表</td></tr>
+
+      <tr style="background:#DC2626;color:white"><td colspan="8" style="padding:6px 10px;font-weight:700;border:1px solid #B91C1C">■ 翌月末 — 配送費の引落</td></tr>
+      <tr style="background:#FEE2E2"><td style="padding:5px 8px;border:1px solid #E2E8F0">翌月末</td><td style="padding:5px 8px;border:1px solid #E2E8F0">末日</td><td style="padding:5px 8px;border:1px solid #E2E8F0">配送費</td><td style="padding:5px 8px;border:1px solid #E2E8F0">佐川月次請求確定</td><td style="padding:5px 8px;border:1px solid #E2E8F0"><span class="assignee assignee-external" style="margin:0">自動引落</span></td><td style="padding:5px 8px;border:1px solid #E2E8F0">佐川急便 口座振替 <span class="badge-future">将来</span></td><td style="padding:5px 8px;border:1px solid #E2E8F0">住信SBIから自動引落→引落額確認→管理表記録</td><td style="padding:5px 8px;border:1px solid #E2E8F0">住信SBI / 買掛金・経費管理表</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:10px;color:#64748B;margin-top:8px">※ 「都度」業務（営業活動、製造費支払い、経費発生、マスタ更新等）は不定期のため上表には含まず。</p>
+</div>
+
+</div>
+
 <div id="tab-irregular" class="swimlane-wrapper">
-  <div style="background:white;border-radius:12px;border:1px solid #E2E8F0;padding:24px">
-    <h3 style="font-size:16px;font-weight:700;margin-bottom:16px">⚠️ イレギュラー対応フロー</h3>
-
-    <!-- ケース一覧 -->
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:20px">
-      <div style="padding:12px;background:#FEE2E2;border-radius:8px;border-left:4px solid #DC2626">
-        <div style="font-weight:700;font-size:12px;color:#DC2626">ケース①</div>
-        <div style="font-size:11px">配送中の商品破損</div>
-      </div>
-      <div style="padding:12px;background:#FFEDD5;border-radius:8px;border-left:4px solid #EA580C">
-        <div style="font-weight:700;font-size:12px;color:#EA580C">ケース②</div>
-        <div style="font-size:11px">商品不良（品質問題）</div>
-      </div>
-      <div style="padding:12px;background:#FEF9C3;border-radius:8px;border-left:4px solid #CA8A04">
-        <div style="font-weight:700;font-size:12px;color:#CA8A04">ケース③</div>
-        <div style="font-size:11px">返品対応</div>
-      </div>
-      <div style="padding:12px;background:#F3E8FF;border-radius:8px;border-left:4px solid #7C3AED">
-        <div style="font-weight:700;font-size:12px;color:#7C3AED">ケース④</div>
-        <div style="font-size:11px">入金トラブル</div>
-      </div>
-      <div style="padding:12px;background:#DBEAFE;border-radius:8px;border-left:4px solid #2563EB">
-        <div style="font-weight:700;font-size:12px;color:#2563EB">ケース⑤</div>
-        <div style="font-size:11px">欠品・在庫不足</div>
-      </div>
+<div style="background:white;border-radius:12px;border:1px solid #E2E8F0;padding:24px">
+  <h3 style="font-size:16px;font-weight:700;margin-bottom:16px">⚠️ イレギュラー対応フロー</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:20px">
+    <div style="padding:12px;background:#FEE2E2;border-radius:8px;border-left:4px solid #DC2626"><div style="font-weight:700;font-size:12px;color:#DC2626">ケース①</div><div style="font-size:11px">配送中の商品破損</div></div>
+    <div style="padding:12px;background:#FFEDD5;border-radius:8px;border-left:4px solid #EA580C"><div style="font-weight:700;font-size:12px;color:#EA580C">ケース②</div><div style="font-size:11px">商品不良（品質問題）</div></div>
+    <div style="padding:12px;background:#FEF9C3;border-radius:8px;border-left:4px solid #CA8A04"><div style="font-weight:700;font-size:12px;color:#CA8A04">ケース③</div><div style="font-size:11px">返品対応</div></div>
+    <div style="padding:12px;background:#F3E8FF;border-radius:8px;border-left:4px solid #7C3AED"><div style="font-weight:700;font-size:12px;color:#7C3AED">ケース④</div><div style="font-size:11px">入金トラブル</div></div>
+    <div style="padding:12px;background:#DBEAFE;border-radius:8px;border-left:4px solid #2563EB"><div style="font-weight:700;font-size:12px;color:#2563EB">ケース⑤</div><div style="font-size:11px">欠品・在庫不足</div></div>
+  </div>
+  <div style="margin-bottom:20px">
+    <h4 style="font-size:13px;font-weight:700;color:#DC2626;margin-bottom:8px;padding:6px 12px;background:#FEE2E2;border-radius:6px">ケース① 配送中の商品破損</h4>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;padding:0 8px">
+      <div style="flex:1;min-width:140px;padding:10px;background:#FEF2F2;border-radius:8px;border:1px solid #FECACA;font-size:10px"><div style="font-weight:700;color:#DC2626">IR-01 検知</div>顧客から破損連絡<br>📸 写真を必ず取得</div>
+      <div style="display:flex;align-items:center;font-size:16px;color:#94A3B8">→</div>
+      <div style="flex:1;min-width:140px;padding:10px;background:#FEF2F2;border-radius:8px;border:1px solid #FECACA;font-size:10px"><div style="font-weight:700;color:#DC2626">IR-03 原因判定</div>配送会社？工場？<br>外箱の状態で判断</div>
+      <div style="display:flex;align-items:center;font-size:16px;color:#94A3B8">→</div>
+      <div style="flex:1;min-width:140px;padding:10px;background:#FEF2F2;border-radius:8px;border:1px solid #FECACA;font-size:10px"><div style="font-weight:700;color:#DC2626">IR-04 対応決定</div>少量→再送<br>大量→全数再送 or 返金</div>
+      <div style="display:flex;align-items:center;font-size:16px;color:#94A3B8">→</div>
+      <div style="flex:1;min-width:140px;padding:10px;background:#FEF2F2;border-radius:8px;border:1px solid #FECACA;font-size:10px"><div style="font-weight:700;color:#DC2626">IR-05〜07</div>再送実行＋記録<br>⚠️ 現状はパブロブラック経由</div>
     </div>
-
-    <!-- ケース① 商品破損 -->
-    <div style="margin-bottom:20px">
-      <h4 style="font-size:13px;font-weight:700;color:#DC2626;margin-bottom:8px;padding:6px 12px;background:#FEE2E2;border-radius:6px">ケース① 配送中の商品破損</h4>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;padding:0 8px">
-        <div style="flex:1;min-width:140px;padding:10px;background:#FEF2F2;border-radius:8px;border:1px solid #FECACA;font-size:10px">
-          <div style="font-weight:700;color:#DC2626">IR-01 検知</div>
-          顧客から破損連絡<br>📸 写真を必ず取得
-        </div>
-        <div style="display:flex;align-items:center;font-size:16px;color:#94A3B8">→</div>
-        <div style="flex:1;min-width:140px;padding:10px;background:#FEF2F2;border-radius:8px;border:1px solid #FECACA;font-size:10px">
-          <div style="font-weight:700;color:#DC2626">IR-03 原因判定</div>
-          配送会社？工場？<br>外箱の状態で判断
-        </div>
-        <div style="display:flex;align-items:center;font-size:16px;color:#94A3B8">→</div>
-        <div style="flex:1;min-width:140px;padding:10px;background:#FEF2F2;border-radius:8px;border:1px solid #FECACA;font-size:10px">
-          <div style="font-weight:700;color:#DC2626">IR-04 対応決定</div>
-          少量→再送<br>大量→全数再送 or 返金
-        </div>
-        <div style="display:flex;align-items:center;font-size:16px;color:#94A3B8">→</div>
-        <div style="flex:1;min-width:140px;padding:10px;background:#FEF2F2;border-radius:8px;border:1px solid #FECACA;font-size:10px">
-          <div style="font-weight:700;color:#DC2626">IR-05〜07</div>
-          再送実行＋配送会社対応＋記録
-        </div>
-      </div>
+  </div>
+  <div style="margin-bottom:20px">
+    <h4 style="font-size:13px;font-weight:700;color:#EA580C;margin-bottom:8px;padding:6px 12px;background:#FFEDD5;border-radius:6px">ケース② 商品不良（品質問題）</h4>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;padding:0 8px">
+      <div style="flex:1;min-width:140px;padding:10px;background:#FFF7ED;border-radius:8px;border:1px solid #FED7AA;font-size:10px"><div style="font-weight:700;color:#EA580C">IR-10 検知</div>味・色・沈殿・ラベル不良<br>📸 写真＋ロット番号確認</div>
+      <div style="display:flex;align-items:center;font-size:16px;color:#94A3B8">→</div>
+      <div style="flex:1;min-width:140px;padding:10px;background:#FFF7ED;border-radius:8px;border:1px solid #FED7AA;font-size:10px"><div style="font-weight:700;color:#EA580C">IR-11 ロット調査</div>製造日・条件を確認<br>同ロットの他出荷先も調査</div>
+      <div style="display:flex;align-items:center;font-size:16px;color:#94A3B8">→</div>
+      <div style="flex:1;min-width:140px;padding:10px;background:#FFF7ED;border-radius:8px;border:1px solid #FED7AA;font-size:10px"><div style="font-weight:700;color:#EA580C">IR-12 対応決定</div>全ロット不良→回収<br>個別→交換対応</div>
+      <div style="display:flex;align-items:center;font-size:16px;color:#94A3B8">→</div>
+      <div style="flex:1;min-width:140px;padding:10px;background:#FFF7ED;border-radius:8px;border:1px solid #FED7AA;font-size:10px"><div style="font-weight:700;color:#EA580C">IR-13〜14</div>パブロブラックへ報告<br>改善協議＋記録</div>
     </div>
-
-    <!-- ケース② 商品不良 -->
-    <div style="margin-bottom:20px">
-      <h4 style="font-size:13px;font-weight:700;color:#EA580C;margin-bottom:8px;padding:6px 12px;background:#FFEDD5;border-radius:6px">ケース② 商品不良（品質問題）</h4>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;padding:0 8px">
-        <div style="flex:1;min-width:140px;padding:10px;background:#FFF7ED;border-radius:8px;border:1px solid #FED7AA;font-size:10px">
-          <div style="font-weight:700;color:#EA580C">IR-10 検知</div>
-          味・色・沈殿・ラベル不良の連絡<br>📸 写真＋ロット番号を確認
-        </div>
-        <div style="display:flex;align-items:center;font-size:16px;color:#94A3B8">→</div>
-        <div style="flex:1;min-width:140px;padding:10px;background:#FFF7ED;border-radius:8px;border:1px solid #FED7AA;font-size:10px">
-          <div style="font-weight:700;color:#EA580C">IR-11 ロット調査</div>
-          製造日・条件を確認<br>同ロットの他出荷先も調査
-        </div>
-        <div style="display:flex;align-items:center;font-size:16px;color:#94A3B8">→</div>
-        <div style="flex:1;min-width:140px;padding:10px;background:#FFF7ED;border-radius:8px;border:1px solid #FED7AA;font-size:10px;border-width:2px">
-          <div style="font-weight:700;color:#EA580C">IR-12 対応決定 ⚖️</div>
-          全ロット不良→全出荷先に連絡・回収<br>個別→交換対応
-        </div>
-        <div style="display:flex;align-items:center;font-size:16px;color:#94A3B8">→</div>
-        <div style="flex:1;min-width:140px;padding:10px;background:#FFF7ED;border-radius:8px;border:1px solid #FED7AA;font-size:10px">
-          <div style="font-weight:700;color:#EA580C">IR-13〜14</div>
-          パブロブラックへ報告・改善協議<br>＋トラブル記録
-        </div>
-      </div>
+  </div>
+  <div style="margin-bottom:20px">
+    <h4 style="font-size:13px;font-weight:700;color:#CA8A04;margin-bottom:8px;padding:6px 12px;background:#FEF9C3;border-radius:6px">ケース③ 返品対応</h4>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;padding:0 8px">
+      <div style="flex:1;min-width:150px;padding:10px;background:#FEFCE8;border-radius:8px;border:1px solid #FDE68A;font-size:10px"><div style="font-weight:700;color:#CA8A04">IR-20 申し出</div>返品理由を確認</div>
+      <div style="display:flex;align-items:center;font-size:16px;color:#94A3B8">→</div>
+      <div style="flex:1;min-width:200px;padding:10px;background:#FEFCE8;border-radius:8px;border:2px solid #FDE68A;font-size:10px"><div style="font-weight:700;color:#CA8A04">IR-21 判定 ⚖️</div>メーカー起因→受理<br>顧客都合→<strong>原則不可</strong></div>
+      <div style="display:flex;align-items:center;font-size:16px;color:#94A3B8">→</div>
+      <div style="flex:1;min-width:150px;padding:10px;background:#FEFCE8;border-radius:8px;border:1px solid #FDE68A;font-size:10px"><div style="font-weight:700;color:#CA8A04">IR-22〜25</div>返送→入庫→返金→記録</div>
     </div>
-
-    <!-- ケース③ 返品 -->
-    <div style="margin-bottom:20px">
-      <h4 style="font-size:13px;font-weight:700;color:#CA8A04;margin-bottom:8px;padding:6px 12px;background:#FEF9C3;border-radius:6px">ケース③ 返品対応</h4>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;padding:0 8px">
-        <div style="flex:1;min-width:140px;padding:10px;background:#FEFCE8;border-radius:8px;border:1px solid #FDE68A;font-size:10px">
-          <div style="font-weight:700;color:#CA8A04">IR-20 申し出</div>
-          返品理由を確認
-        </div>
-        <div style="display:flex;align-items:center;font-size:16px;color:#94A3B8">→</div>
-        <div style="flex:1;min-width:140px;padding:10px;background:#FEFCE8;border-radius:8px;border:1px solid #FDE68A;font-size:10px;border-width:2px">
-          <div style="font-weight:700;color:#CA8A04">IR-21 判定 ⚖️</div>
-          メーカー起因→受理<br>顧客都合→<strong>原則不可</strong><br>（入金後キャンセル不可に同意済み）
-        </div>
-        <div style="display:flex;align-items:center;font-size:16px;color:#94A3B8">→</div>
-        <div style="flex:1;min-width:140px;padding:10px;background:#FEFCE8;border-radius:8px;border:1px solid #FDE68A;font-size:10px">
-          <div style="font-weight:700;color:#CA8A04">IR-22〜23</div>
-          返送手配→入庫・在庫処理
-        </div>
-        <div style="display:flex;align-items:center;font-size:16px;color:#94A3B8">→</div>
-        <div style="flex:1;min-width:140px;padding:10px;background:#FEFCE8;border-radius:8px;border:1px solid #FDE68A;font-size:10px">
-          <div style="font-weight:700;color:#CA8A04">IR-24〜25</div>
-          返金処理（該当時）＋記録
-        </div>
-      </div>
+  </div>
+  <div style="margin-bottom:20px">
+    <h4 style="font-size:13px;font-weight:700;color:#7C3AED;margin-bottom:8px;padding:6px 12px;background:#F3E8FF;border-radius:6px">ケース④ 入金トラブル</h4>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;padding:0 8px">
+      <div style="flex:1;min-width:140px;padding:10px;background:#FAF5FF;border-radius:8px;border:1px solid #E9D5FF;font-size:10px"><div style="font-weight:700;color:#7C3AED">IR-30 検知</div>入金額 ≠ 請求額</div>
+      <div style="display:flex;align-items:center;font-size:16px;color:#94A3B8">→</div>
+      <div style="flex:1;min-width:140px;padding:10px;background:#FAF5FF;border-radius:8px;border:1px solid #E9D5FF;font-size:10px"><div style="font-weight:700;color:#7C3AED">IR-31 確認</div>顧客に差異原因を確認</div>
+      <div style="display:flex;align-items:center;font-size:16px;color:#94A3B8">→</div>
+      <div style="flex:1;min-width:200px;padding:10px;background:#FAF5FF;border-radius:8px;border:1px solid #E9D5FF;font-size:10px"><div style="font-weight:700;color:#7C3AED">IR-32〜33</div>不足→追加依頼（🔐出荷しない）<br>過入金→次回相殺 or 返金</div>
     </div>
-
-    <!-- ケース④ 入金トラブル -->
-    <div style="margin-bottom:20px">
-      <h4 style="font-size:13px;font-weight:700;color:#7C3AED;margin-bottom:8px;padding:6px 12px;background:#F3E8FF;border-radius:6px">ケース④ 入金トラブル</h4>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;padding:0 8px">
-        <div style="flex:1;min-width:140px;padding:10px;background:#FAF5FF;border-radius:8px;border:1px solid #E9D5FF;font-size:10px">
-          <div style="font-weight:700;color:#7C3AED">IR-30 検知</div>
-          入金額 ≠ 請求額
-        </div>
-        <div style="display:flex;align-items:center;font-size:16px;color:#94A3B8">→</div>
-        <div style="flex:1;min-width:140px;padding:10px;background:#FAF5FF;border-radius:8px;border:1px solid #E9D5FF;font-size:10px">
-          <div style="font-weight:700;color:#7C3AED">IR-31 確認</div>
-          顧客に差異原因を確認
-        </div>
-        <div style="display:flex;align-items:center;font-size:16px;color:#94A3B8">→</div>
-        <div style="flex:1;min-width:180px;padding:10px;background:#FAF5FF;border-radius:8px;border:1px solid #E9D5FF;font-size:10px">
-          <div style="font-weight:700;color:#7C3AED">IR-32〜33 対応</div>
-          不足→追加入金依頼（🔐出荷しない）<br>過入金→次回相殺 or 返金<br>名義不一致→確認
-        </div>
-      </div>
+  </div>
+  <div>
+    <h4 style="font-size:13px;font-weight:700;color:#2563EB;margin-bottom:8px;padding:6px 12px;background:#DBEAFE;border-radius:6px">ケース⑤ 欠品・在庫不足 → 受注生産切替</h4>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;padding:0 8px">
+      <div style="flex:1;min-width:150px;padding:10px;background:#EFF6FF;border-radius:8px;border:1px solid #BFDBFE;font-size:10px"><div style="font-weight:700;color:#2563EB">IR-40 検知</div>受注量 &gt; 出荷可能在庫</div>
+      <div style="display:flex;align-items:center;font-size:16px;color:#94A3B8">→</div>
+      <div style="flex:1;min-width:200px;padding:10px;background:#EFF6FF;border-radius:8px;border:2px solid #BFDBFE;font-size:10px"><div style="font-weight:700;color:#2563EB">IR-41 受注生産に切替</div>顧客に連絡：<strong>納期約2週間</strong></div>
+      <div style="display:flex;align-items:center;font-size:16px;color:#94A3B8">→</div>
+      <div style="flex:1;min-width:150px;padding:10px;background:#EFF6FF;border-radius:8px;border:1px solid #BFDBFE;font-size:10px"><div style="font-weight:700;color:#2563EB">IR-42〜43</div>製造依頼→完了後出荷<br>（パブロブラック経由）</div>
     </div>
-
-    <!-- ケース⑤ 欠品 -->
-    <div>
-      <h4 style="font-size:13px;font-weight:700;color:#2563EB;margin-bottom:8px;padding:6px 12px;background:#DBEAFE;border-radius:6px">ケース⑤ 欠品・在庫不足 → 受注生産への切り替え</h4>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;padding:0 8px">
-        <div style="flex:1;min-width:160px;padding:10px;background:#EFF6FF;border-radius:8px;border:1px solid #BFDBFE;font-size:10px">
-          <div style="font-weight:700;color:#2563EB">IR-40 検知</div>
-          受注量 &gt; 出荷可能在庫
-        </div>
-        <div style="display:flex;align-items:center;font-size:16px;color:#94A3B8">→</div>
-        <div style="flex:1;min-width:180px;padding:10px;background:#EFF6FF;border-radius:8px;border:1px solid #BFDBFE;font-size:10px;border-width:2px">
-          <div style="font-weight:700;color:#2563EB">IR-41 受注生産に切替</div>
-          顧客にメールで連絡：<br>「在庫不足のため受注生産に切替。<br><strong>納期は約2週間</strong>」
-        </div>
-        <div style="display:flex;align-items:center;font-size:16px;color:#94A3B8">→</div>
-        <div style="flex:1;min-width:160px;padding:10px;background:#EFF6FF;border-radius:8px;border:1px solid #BFDBFE;font-size:10px">
-          <div style="font-weight:700;color:#2563EB">IR-42 製造依頼</div>
-          受注分の製造依頼を起票<br>→パブロブラックへ送付
-        </div>
-        <div style="display:flex;align-items:center;font-size:16px;color:#94A3B8">→</div>
-        <div style="flex:1;min-width:160px;padding:10px;background:#EFF6FF;border-radius:8px;border:1px solid #BFDBFE;font-size:10px">
-          <div style="font-weight:700;color:#2563EB">IR-43 出荷</div>
-          製造完了後、通常フローで出荷<br>（入金済を確認の上）
-        </div>
-      </div>
-    </div>
-
-    <p style="font-size:10px;color:#64748B;margin-top:16px">※ 全ケースの詳細ステップはExcel「イレギュラー対応フロー」シートに記載。各ステップに担当者・判断基準・使用ツールが定義されています。</p>
   </div>
 </div>
+</div>
 
-<!-- ===================== ひっと引き継ぎ ===================== -->
 <div id="tab-handover" class="swimlane-wrapper">
-  <div style="background:white;border-radius:12px;border:1px solid #E2E8F0;padding:24px;margin-bottom:20px">
-    <h3 style="font-size:16px;font-weight:700;margin-bottom:4px">🔄 ひっとさん引き継ぎタスク一覧</h3>
-    <p style="font-size:12px;color:#64748B;margin-bottom:16px">山片→ひっとさんへ引き継ぐ全タスク。H-01〜H-31の31タスク。詳細はExcel「ひっと引き継ぎ一覧」シート参照。</p>
-    <table style="width:100%;border-collapse:collapse;font-size:11px">
-      <thead>
-        <tr style="background:#1E1B4B;color:white">
-          <th style="padding:6px 8px;border:1px solid #334155;width:50px">#</th>
-          <th style="padding:6px 8px;border:1px solid #334155;width:80px">カテゴリ</th>
-          <th style="padding:6px 8px;border:1px solid #334155;width:170px">タスク名</th>
-          <th style="padding:6px 8px;border:1px solid #334155">タスク概要</th>
-          <th style="padding:6px 8px;border:1px solid #334155;width:90px">頻度</th>
-          <th style="padding:6px 8px;border:1px solid #334155;width:200px">主な使用ファイル</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr style="background:#2563EB;color:white"><td colspan="6" style="padding:5px 8px;font-weight:700;border:1px solid #1D4ED8">■ 受注管理（日次）</td></tr>
-        <tr style="background:#DBEAFE"><td style="padding:4px 8px;border:1px solid #E2E8F0">H-01</td><td style="padding:4px 8px;border:1px solid #E2E8F0">受注管理</td><td style="padding:4px 8px;border:1px solid #E2E8F0">新規受注の検知</td><td style="padding:4px 8px;border:1px solid #E2E8F0">Googleフォーム通知メールで新規受注を認識</td><td style="padding:4px 8px;border:1px solid #E2E8F0">毎日</td><td style="padding:4px 8px;border:1px solid #E2E8F0">通知メール</td></tr>
-        <tr style="background:#EFF6FF"><td style="padding:4px 8px;border:1px solid #E2E8F0">H-02</td><td style="padding:4px 8px;border:1px solid #E2E8F0">受注管理</td><td style="padding:4px 8px;border:1px solid #E2E8F0">チャネル判定・受注特定</td><td style="padding:4px 8px;border:1px solid #E2E8F0">変換シート（21〜24）で該当行を特定</td><td style="padding:4px 8px;border:1px solid #E2E8F0">毎日</td><td style="padding:4px 8px;border:1px solid #E2E8F0">21〜24_変換シート</td></tr>
-        <tr style="background:#DBEAFE"><td style="padding:4px 8px;border:1px solid #E2E8F0">H-03</td><td style="padding:4px 8px;border:1px solid #E2E8F0">受注管理</td><td style="padding:4px 8px;border:1px solid #E2E8F0">必須項目の確認</td><td style="padding:4px 8px;border:1px solid #E2E8F0">本数・住所・支払方法・メールの空欄/誤りチェック</td><td style="padding:4px 8px;border:1px solid #E2E8F0">毎日</td><td style="padding:4px 8px;border:1px solid #E2E8F0">21〜24_変換シート</td></tr>
-        <tr style="background:#EFF6FF"><td style="padding:4px 8px;border:1px solid #E2E8F0">H-04</td><td style="padding:4px 8px;border:1px solid #E2E8F0">受注管理</td><td style="padding:4px 8px;border:1px solid #E2E8F0">受注台帳への登録</td><td style="padding:4px 8px;border:1px solid #E2E8F0">ID採番→転記→「仮受注」で登録</td><td style="padding:4px 8px;border:1px solid #E2E8F0">毎日</td><td style="padding:4px 8px;border:1px solid #E2E8F0">30_受注台帳 / M1</td></tr>
-        <tr style="background:#DBEAFE"><td style="padding:4px 8px;border:1px solid #E2E8F0">H-05</td><td style="padding:4px 8px;border:1px solid #E2E8F0">受注管理</td><td style="padding:4px 8px;border:1px solid #E2E8F0">金額確定</td><td style="padding:4px 8px;border:1px solid #E2E8F0">本数×単価+送料で合計額を算出</td><td style="padding:4px 8px;border:1px solid #E2E8F0">毎日</td><td style="padding:4px 8px;border:1px solid #E2E8F0">30_受注台帳 / M2</td></tr>
+<div style="background:white;border-radius:12px;border:1px solid #E2E8F0;padding:24px;margin-bottom:20px">
+  <h3 style="font-size:16px;font-weight:700;margin-bottom:4px">🔄 ひっとさん引き継ぎタスク一覧</h3>
+  <p style="font-size:12px;color:#64748B;margin-bottom:16px">山片→ひっとさんへ引き継ぐ全タスク。<span class="badge-auto">⚡</span> = 自動化済みで確認のみ。</p>
+  <table style="width:100%;border-collapse:collapse;font-size:11px">
+    <thead>
+      <tr style="background:#1E1B4B;color:white">
+        <th style="padding:6px 8px;border:1px solid #334155;width:60px">#</th>
+        <th style="padding:6px 8px;border:1px solid #334155;width:80px">カテゴリ</th>
+        <th style="padding:6px 8px;border:1px solid #334155;width:200px">タスク名</th>
+        <th style="padding:6px 8px;border:1px solid #334155">タスク概要</th>
+        <th style="padding:6px 8px;border:1px solid #334155;width:80px">頻度</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="background:#2563EB;color:white"><td colspan="5" style="padding:5px 8px;font-weight:700;border:1px solid #1D4ED8">■ 受注管理（日次） <span class="badge-auto">⚡ 自動化</span></td></tr>
+      <tr style="background:#E0E7FF"><td style="padding:4px 8px;border:1px solid #E2E8F0">H-01〜04</td><td style="padding:4px 8px;border:1px solid #E2E8F0">受注管理</td><td style="padding:4px 8px;border:1px solid #E2E8F0">受注検知→台帳登録 <span class="badge-auto">⚡</span></td><td style="padding:4px 8px;border:1px solid #E2E8F0">自動処理済み。ひっとは自動登録内容の<strong>確認・検証のみ</strong>（電話番号・住所・本数を目視チェック）</td><td style="padding:4px 8px;border:1px solid #E2E8F0">毎日</td></tr>
+      <tr style="background:#DBEAFE"><td style="padding:4px 8px;border:1px solid #E2E8F0">H-05</td><td style="padding:4px 8px;border:1px solid #E2E8F0">受注管理</td><td style="padding:4px 8px;border:1px solid #E2E8F0">金額確定（送料確認）</td><td style="padding:4px 8px;border:1px solid #E2E8F0">本数×単価+送料で合計額を算出・確認</td><td style="padding:4px 8px;border:1px solid #E2E8F0">毎日</td></tr>
 
-        <tr style="background:#7C3AED;color:white"><td colspan="6" style="padding:5px 8px;font-weight:700;border:1px solid #6D28D9">■ 請求管理（日次）</td></tr>
-        <tr style="background:#F3E8FF"><td style="padding:4px 8px;border:1px solid #E2E8F0">H-06〜08</td><td style="padding:4px 8px;border:1px solid #E2E8F0">請求管理</td><td style="padding:4px 8px;border:1px solid #E2E8F0">支払方法判定→請求書/リンク作成→メール送付</td><td style="padding:4px 8px;border:1px solid #E2E8F0">振込→PDF、カード→Stripeリンク。代理店チャネルはCC:代理店+営業</td><td style="padding:4px 8px;border:1px solid #E2E8F0">毎日</td><td style="padding:4px 8px;border:1px solid #E2E8F0">33_請求管理表 / 33_請求書 / M5 / メール</td></tr>
+      <tr style="background:#7C3AED;color:white"><td colspan="5" style="padding:5px 8px;font-weight:700;border:1px solid #6D28D9">■ 請求管理（日次）</td></tr>
+      <tr style="background:#F3E8FF"><td style="padding:4px 8px;border:1px solid #E2E8F0">H-06〜08</td><td style="padding:4px 8px;border:1px solid #E2E8F0">請求管理</td><td style="padding:4px 8px;border:1px solid #E2E8F0">支払判定→請求書/リンク作成→送付</td><td style="padding:4px 8px;border:1px solid #E2E8F0">振込→PDF、カード→Stripe。代理店はCC:代理店+営業</td><td style="padding:4px 8px;border:1px solid #E2E8F0">毎日</td></tr>
 
-        <tr style="background:#059669;color:white"><td colspan="6" style="padding:5px 8px;font-weight:700;border:1px solid #047857">■ 入金管理（日次）</td></tr>
-        <tr style="background:#D1FAE5"><td style="padding:4px 8px;border:1px solid #E2E8F0">H-09〜10</td><td style="padding:4px 8px;border:1px solid #E2E8F0">入金管理</td><td style="padding:4px 8px;border:1px solid #E2E8F0">入金確認→台帳登録→「入金済」に更新</td><td style="padding:4px 8px;border:1px solid #E2E8F0">住信SBI/Stripeで入金確認→差異チェック→ステータス更新</td><td style="padding:4px 8px;border:1px solid #E2E8F0">毎日</td><td style="padding:4px 8px;border:1px solid #E2E8F0">住信SBI / Stripe / 31_入金 / 33_請求</td></tr>
-        <tr style="background:#ECFDF5"><td style="padding:4px 8px;border:1px solid #E2E8F0">H-11</td><td style="padding:4px 8px;border:1px solid #E2E8F0">入金管理</td><td style="padding:4px 8px;border:1px solid #E2E8F0">未入金の催促</td><td style="padding:4px 8px;border:1px solid #E2E8F0">期日超過→催促メール。🔐未入金は絶対に出荷しない</td><td style="padding:4px 8px;border:1px solid #E2E8F0">週次</td><td style="padding:4px 8px;border:1px solid #E2E8F0">33_請求管理表 / メール</td></tr>
+      <tr style="background:#059669;color:white"><td colspan="5" style="padding:5px 8px;font-weight:700;border:1px solid #047857">■ 入金管理（日次）</td></tr>
+      <tr style="background:#D1FAE5"><td style="padding:4px 8px;border:1px solid #E2E8F0">H-09〜11</td><td style="padding:4px 8px;border:1px solid #E2E8F0">入金管理</td><td style="padding:4px 8px;border:1px solid #E2E8F0">入金確認→台帳登録→催促</td><td style="padding:4px 8px;border:1px solid #E2E8F0">住信SBI/Stripeで確認→入金登録→🔐未入金は絶対に出荷しない</td><td style="padding:4px 8px;border:1px solid #E2E8F0">毎日/週次</td></tr>
 
-        <tr style="background:#0891B2;color:white"><td colspan="6" style="padding:5px 8px;font-weight:700;border:1px solid #0E7490">■ 出荷管理（日次）</td></tr>
-        <tr style="background:#CCFBF1"><td style="padding:4px 8px;border:1px solid #E2E8F0">H-12〜15</td><td style="padding:4px 8px;border:1px solid #E2E8F0">出荷管理</td><td style="padding:4px 8px;border:1px solid #E2E8F0">出荷確定→依頼書→追跡番号→完了連絡</td><td style="padding:4px 8px;border:1px solid #E2E8F0">入金済→出荷台帳→依頼書送付→追跡番号登録→出荷完了メール</td><td style="padding:4px 8px;border:1px solid #E2E8F0">毎日/都度</td><td style="padding:4px 8px;border:1px solid #E2E8F0">32_出荷 / 32_出荷依頼表 / メール</td></tr>
+      <tr style="background:#0891B2;color:white"><td colspan="5" style="padding:5px 8px;font-weight:700;border:1px solid #0E7490">■ 出荷管理（日次）</td></tr>
+      <tr style="background:#CCFBF1"><td style="padding:4px 8px;border:1px solid #E2E8F0">H-12〜15</td><td style="padding:4px 8px;border:1px solid #E2E8F0">出荷管理</td><td style="padding:4px 8px;border:1px solid #E2E8F0">出荷確定→依頼書→追跡→完了</td><td style="padding:4px 8px;border:1px solid #E2E8F0"><span class="badge-auto">⚡</span>出荷対象自動抽出（35_出荷対象一覧）。<span class="badge-current">現状</span>パブロブラックへメールで依頼書PDF送付（発送元名＝パブロブラック）</td><td style="padding:4px 8px;border:1px solid #E2E8F0">毎日</td></tr>
 
-        <tr style="background:#B45309;color:white"><td colspan="6" style="padding:5px 8px;font-weight:700;border:1px solid #92400E">■ 在庫管理（日次＋月次）</td></tr>
-        <tr style="background:#FEF3C7"><td style="padding:4px 8px;border:1px solid #E2E8F0">H-16〜19</td><td style="padding:4px 8px;border:1px solid #E2E8F0">在庫管理</td><td style="padding:4px 8px;border:1px solid #E2E8F0">日次在庫→製造依頼→入庫→月末棚卸</td><td style="padding:4px 8px;border:1px solid #E2E8F0">&lt;700本で1,400本発注。月末に棚卸・差異確認</td><td style="padding:4px 8px;border:1px solid #E2E8F0">毎日/月1</td><td style="padding:4px 8px;border:1px solid #E2E8F0">41_日別在庫 / 50_製造依頼 / 40_入庫</td></tr>
+      <tr style="background:#B45309;color:white"><td colspan="5" style="padding:5px 8px;font-weight:700;border:1px solid #92400E">■ 在庫管理（日次＋月次）</td></tr>
+      <tr style="background:#FEF3C7"><td style="padding:4px 8px;border:1px solid #E2E8F0">H-16〜19</td><td style="padding:4px 8px;border:1px solid #E2E8F0">在庫管理</td><td style="padding:4px 8px;border:1px solid #E2E8F0">日次在庫→製造依頼→入庫→棚卸</td><td style="padding:4px 8px;border:1px solid #E2E8F0">&lt;700本で1,400本発注。月末に棚卸・差異確認</td><td style="padding:4px 8px;border:1px solid #E2E8F0">毎日/月1</td></tr>
 
-        <tr style="background:#2563EB;color:white"><td colspan="6" style="padding:5px 8px;font-weight:700;border:1px solid #1D4ED8">■ マスタ管理（都度）</td></tr>
-        <tr style="background:#DBEAFE"><td style="padding:4px 8px;border:1px solid #E2E8F0">H-20〜22</td><td style="padding:4px 8px;border:1px solid #E2E8F0">マスタ</td><td style="padding:4px 8px;border:1px solid #E2E8F0">得意先登録/変更＋決済リンク追加</td><td style="padding:4px 8px;border:1px solid #E2E8F0">新規顧客→M1登録。変更→M1更新。新パターン→M5追加</td><td style="padding:4px 8px;border:1px solid #E2E8F0">都度</td><td style="padding:4px 8px;border:1px solid #E2E8F0">M1 / M5 / Stripe</td></tr>
+      <tr style="background:#2563EB;color:white"><td colspan="5" style="padding:5px 8px;font-weight:700;border:1px solid #1D4ED8">■ マスタ管理（都度）<span class="badge-auto">⚡ 自動化</span></td></tr>
+      <tr style="background:#DBEAFE"><td style="padding:4px 8px;border:1px solid #E2E8F0">H-20〜22</td><td style="padding:4px 8px;border:1px solid #E2E8F0">マスタ</td><td style="padding:4px 8px;border:1px solid #E2E8F0">得意先登録/変更＋決済リンク追加</td><td style="padding:4px 8px;border:1px solid #E2E8F0"><span class="badge-auto">⚡</span>新規顧客は自動登録。紹介元(運営)は手動確認。変更→M1更新。新パターン→M5追加</td><td style="padding:4px 8px;border:1px solid #E2E8F0">都度</td></tr>
 
-        <tr style="background:#7C3AED;color:white"><td colspan="6" style="padding:5px 8px;font-weight:700;border:1px solid #6D28D9">■ 支払管理＋月次管理</td></tr>
-        <tr style="background:#F3E8FF"><td style="padding:4px 8px;border:1px solid #E2E8F0">H-23〜27</td><td style="padding:4px 8px;border:1px solid #E2E8F0">支払管理</td><td style="padding:4px 8px;border:1px solid #E2E8F0">経費承認/報酬計算/振込/Stripe集計/佐川照合</td><td style="padding:4px 8px;border:1px solid #E2E8F0">月末締め→翌月15日に一括振込</td><td style="padding:4px 8px;border:1px solid #E2E8F0">月1回</td><td style="padding:4px 8px;border:1px solid #E2E8F0">経費管理表 / 住信SBI / Stripe / 配分パターン表</td></tr>
-        <tr style="background:#E9D5FF"><td style="padding:4px 8px;border:1px solid #E2E8F0">H-28〜31</td><td style="padding:4px 8px;border:1px solid #E2E8F0">月次管理</td><td style="padding:4px 8px;border:1px solid #E2E8F0">口座照合/内部留保/月次サマリ/資金移動</td><td style="padding:4px 8px;border:1px solid #E2E8F0">翌月1〜5日。内部留保180万円で配分パターン切替</td><td style="padding:4px 8px;border:1px solid #E2E8F0">月1回</td><td style="padding:4px 8px;border:1px solid #E2E8F0">60_月次サマリ / 資金繰り表 / 住信SBI</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div style="padding:16px 20px;background:#FEF3C7;border-radius:8px;border:1px solid #F59E0B;font-size:12px;line-height:1.6">
-    <strong>🔐 絶対ルール（引き継ぎ後も厳守）</strong><br>
-    ① 未入金の案件には、絶対に出荷指示を出さない<br>
-    ② 製造依頼は在庫<700本の時のみ。1,400本（100箱）単位で発注<br>
-    ③ 振込実行は椛島/ひっとのみ（他メンバーは残高照会のみ）
-  </div>
+      <tr style="background:#7C3AED;color:white"><td colspan="5" style="padding:5px 8px;font-weight:700;border:1px solid #6D28D9">■ 支払管理＋月次管理 <span class="badge-auto">⚡ 自動化</span></td></tr>
+      <tr style="background:#F3E8FF"><td style="padding:4px 8px;border:1px solid #E2E8F0">H-23〜27</td><td style="padding:4px 8px;border:1px solid #E2E8F0">支払管理</td><td style="padding:4px 8px;border:1px solid #E2E8F0">経費承認/報酬計算/振込</td><td style="padding:4px 8px;border:1px solid #E2E8F0"><span class="badge-auto">⚡</span>報酬計算は自動集計（61_メンバー別報酬）。月末締め→翌月15日に一括振込</td><td style="padding:4px 8px;border:1px solid #E2E8F0">月1回</td></tr>
+      <tr style="background:#E9D5FF"><td style="padding:4px 8px;border:1px solid #E2E8F0">H-28〜31</td><td style="padding:4px 8px;border:1px solid #E2E8F0">月次管理</td><td style="padding:4px 8px;border:1px solid #E2E8F0">口座照合/内部留保/月次サマリ/資金移動</td><td style="padding:4px 8px;border:1px solid #E2E8F0">翌月1〜5日。内部留保180万円で配分パターン切替</td><td style="padding:4px 8px;border:1px solid #E2E8F0">月1回</td></tr>
+    </tbody>
+  </table>
 </div>
-
-</div><!-- /flow-container -->
+<div style="padding:16px 20px;background:#FEF3C7;border-radius:8px;border:1px solid #F59E0B;font-size:12px;line-height:1.6">
+  <strong>🔐 絶対ルール（引き継ぎ後も厳守）</strong><br>
+  ① 未入金の案件には、絶対に出荷指示を出さない<br>
+  ② 製造依頼は在庫&lt;700本の時のみ。1,400本（100箱）単位で発注<br>
+  ③ 振込実行は椛島/ひっとのみ（他メンバーは残高照会のみ）
+</div>
+</div>
+</div>
 
 <div style="padding:0 32px 40px">
   <div class="notes-section">
@@ -1731,18 +408,21 @@
         山片が運用プロセスを確立 → その後ひっとに引き継ぎ。<br>
         フロー図内の <span class="assignee assignee-ops" style="margin:0;font-size:9px">山片</span><span class="handover-arrow">→</span><span class="assignee assignee-ops-handover" style="margin:0;font-size:9px">ひっと</span> は引き継ぎ予定を表します。
       </div>
-      <div class="note-card" style="border-color:var(--accent-sales)">
-        <strong>営業チャネル担当</strong><br>
-        営業5名（矢野・いちご・椛島・なる・山片）のチャネル別担当分けは未定。<br>
-        確定次第、各ノードの担当者を個別に更新予定。
+      <div class="note-card" style="border-color:#4338CA">
+        <strong>自動化範囲</strong><br>
+        ① 受注台帳への自動登録（フォーム→30_受注台帳）<br>
+        ② M1_得意先マスタの自動更新<br>
+        ③ 出荷対象の自動抽出（35_出荷対象一覧）<br>
+        ④ メンバー別報酬の自動集計（61_メンバー別報酬）
       </div>
       <div class="note-card" style="border-color:var(--accent-customer)">
         <strong>梱包ルール</strong><br>
         14本以下→60サイズ、15本以上→80サイズ。送料は都道府県別マスタで自動計算。
       </div>
       <div class="note-card" style="border-color:var(--accent-pablo)">
-        <strong>出荷担当</strong><br>
-        パブロブラック or 佐川急便（併用）。<span class="badge-tbd">未定</span> 追跡番号の共有方法。
+        <strong>出荷体制（現状→将来）</strong><br>
+        <span class="badge-current">現状</span> パブロブラック経由で佐川発送（発送元名＝パブロブラック）<br>
+        <span class="badge-future">将来</span> 佐川法人契約完了後（〜1ヶ月以内）pH直接依頼に切替
       </div>
       <div class="note-card" style="border-color:#7C3AED">
         <strong>製造トリガー</strong><br>
